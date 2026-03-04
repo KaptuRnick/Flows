@@ -1,0 +1,6 @@
+{
+  "id": "molecule:share_link_section",
+  "type": "molecule",
+  "parent_id": "container:share_content",
+  "children_ids": ["atom:expiration_badge", "atom:share_option_card"]
+}

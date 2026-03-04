@@ -1,0 +1,5 @@
+{
+  "name": "Flows",
+  "description": "A mobile-first process definition and execution app featuring tree-like flow creation with conditional logic, task dependencies, and todo tracking.",
+  "requestFramePermissions": []
+}

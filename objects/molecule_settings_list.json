@@ -1,0 +1,7 @@
+{
+  "id": "molecule:settings_list",
+  "type": "molecule",
+  "parent_id": "organism:settings_modal",
+  "children_ids": ["atom:settings_item_account", "atom:settings_item_notifications", "atom:settings_item_theme", "atom:settings_item_language"],
+  "locked": false
+}

@@ -1,0 +1,107 @@
+{
+  "type": "flow",
+  "id": "c11",
+  "name": "Breast Self-Exam",
+  "category": "HEALTH",
+  "author": "HealthAware",
+  "source": "community",
+  "isOfficial": false,
+  "createdAt": 1709510400000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "ask1",
+      "type": "ask",
+      "title": "Are you currently menstruating?",
+      "points": [],
+      "alternativeTargetId": "s2", 
+      "areAnswersSwapped": false 
+    },
+    {
+      "id": "s1_skip",
+      "type": "task",
+      "title": "Wait",
+      "points": [
+        { "id": "p_skip1", "text": "Breasts can be swollen/tender during period" },
+        { "id": "p_skip2", "text": "Best time is 3-5 days after period starts" }
+      ],
+      "alternativeTargetId": "s6" 
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Visual Check (Mirror)",
+      "points": [
+        { "id": "p1", "text": "Stand with hands on hips" },
+        { "id": "p2", "text": "Look for changes in shape/size" },
+        { "id": "p3", "text": "Check for skin dimpling or puckering" },
+        { "id": "p4", "text": "Raise arms and look again" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Manual Check (Standing)",
+      "points": [
+        { "id": "p5", "text": "Use pads of 3 middle fingers" },
+        { "id": "p6", "text": "Use light, medium, firm pressure" },
+        { "id": "p7", "text": "Cover entire breast area + armpit" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "ask2",
+      "type": "ask",
+      "title": "Did you check the entire area thoroughly?",
+      "points": [],
+      "alternativeTargetId": "s3", 
+      "areAnswersSwapped": true 
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Manual Check (Lying Down)",
+      "points": [
+        { "id": "p8", "text": "Place pillow under right shoulder" },
+        { "id": "p9", "text": "Right arm behind head" },
+        { "id": "p10", "text": "Use left hand to check right breast" },
+        { "id": "p11", "text": "Repeat for other side" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Nipple Check",
+      "points": [
+        { "id": "p12", "text": "Squeeze gently" },
+        { "id": "p13", "text": "Check for any discharge" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Schedule Next",
+      "points": [
+        { "id": "p14", "text": "Mark calendar for next month" },
+        { "id": "p15", "text": "If anything unusual found, call doctor" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s7",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "type": "flow",
+  "id": "c6",
+  "name": "Laptop Thermal Paste Replacement",
+  "category": "TECH",
+  "author": "TechGuru",
+  "source": "community",
+  "isOfficial": false,
+  "createdAt": 1709251200000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Open Laptop",
+      "points": [
+        { "id": "p1", "text": "Remove battery if possible" },
+        { "id": "p2", "text": "Unscrew back panel" },
+        { "id": "p3", "text": "Keep screws organized" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Remove Heatsink",
+      "points": [
+        { "id": "p4", "text": "Unplug fan connector" },
+        { "id": "p5", "text": "Loosen heatsink screws in reverse order" },
+        { "id": "p6", "text": "Gently lift heatsink" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Clean Old Paste",
+      "points": [
+        { "id": "p7", "text": "Use isopropyl alcohol (90%+)" },
+        { "id": "p8", "text": "Wipe CPU and heatsink with microfiber cloth" },
+        { "id": "p9", "text": "Ensure surfaces are dry" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Apply New Paste",
+      "points": [
+        { "id": "p10", "text": "Apply pea-sized dot to center of CPU" },
+        { "id": "p11", "text": "Do not spread manually (pressure will do it)" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Reassemble",
+      "points": [
+        { "id": "p12", "text": "Place heatsink back carefully" },
+        { "id": "p13", "text": "Tighten screws in correct order" },
+        { "id": "p14", "text": "Reconnect fan" },
+        { "id": "p15", "text": "Close case" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s7",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

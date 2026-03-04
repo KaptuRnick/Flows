@@ -1,0 +1,6 @@
+{
+  "id": "atom:expiration_badge",
+  "type": "atom",
+  "parent_id": "molecule:share_link_section",
+  "children_ids": []
+}

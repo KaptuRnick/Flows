@@ -1,0 +1,7 @@
+{
+  "id": "organism:feedback_modal",
+  "type": "organism",
+  "parent_id": "screen:main_layout",
+  "children_ids": ["molecule:feedback_header", "molecule:feedback_body", "molecule:feedback_footer"],
+  "locked": false
+}

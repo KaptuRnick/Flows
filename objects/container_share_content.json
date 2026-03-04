@@ -1,0 +1,6 @@
+{
+  "id": "container:share_content",
+  "type": "container",
+  "parent_id": "screen:share_modal",
+  "children_ids": ["molecule:share_link_section", "molecule:share_collaboration_section"]
+}

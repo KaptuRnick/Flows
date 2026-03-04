@@ -1,0 +1,7 @@
+{
+  "id": "atom:logo_box",
+  "type": "atom",
+  "parent_id": "component:branding_group",
+  "children_ids": [],
+  "locked": false
+}

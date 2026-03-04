@@ -1,0 +1,78 @@
+{
+  "type": "flow",
+  "id": "c4",
+  "name": "Car Wheel Replacement (Step-by-Step)",
+  "category": "WORKSHOP",
+  "author": "AutoFixer",
+  "source": "community",
+  "isOfficial": false,
+  "createdAt": 1709251200000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Safety First",
+      "points": [
+        { "id": "p1", "text": "Park on level ground" },
+        { "id": "p2", "text": "Engage parking brake" },
+        { "id": "p3", "text": "Use wheel chocks" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Loosen Lugs",
+      "points": [
+        { "id": "p4", "text": "Loosen lug nuts slightly while car is on ground" },
+        { "id": "p5", "text": "Do not remove them yet" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Jack Up",
+      "points": [
+        { "id": "p6", "text": "Place jack under designated point" },
+        { "id": "p7", "text": "Raise car until wheel is off ground" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Swap Wheel",
+      "points": [
+        { "id": "p8", "text": "Remove lug nuts and old wheel" },
+        { "id": "p9", "text": "Mount spare wheel" },
+        { "id": "p10", "text": "Hand tighten lug nuts" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Lower & Tighten",
+      "points": [
+        { "id": "p11", "text": "Lower car to ground" },
+        { "id": "p12", "text": "Tighten lug nuts in star pattern" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s7",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

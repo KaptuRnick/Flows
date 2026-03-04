@@ -1,0 +1,7 @@
+{
+  "id": "atom:btn_yes",
+  "type": "atom",
+  "parent_id": "component:step_card",
+  "children_ids": ["icon:thumbs_up"],
+  "locked": true
+}

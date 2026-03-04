@@ -1,0 +1,104 @@
+{
+  "type": "flow",
+  "id": "c8",
+  "name": "Meal Prep: 3-Day Dinner Base",
+  "category": "KITCHEN",
+  "author": "ChefMama",
+  "source": "community",
+  "isOfficial": false,
+  "createdAt": 1709251200000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Shop",
+      "points": [
+        { "id": "p1", "text": "Buy bulk protein (chicken/tofu)" },
+        { "id": "p2", "text": "Get versatile veggies (peppers, onions, broccoli)" },
+        { "id": "p3", "text": "Stock up on grains (rice/quinoa)" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Cook Grains",
+      "points": [
+        { "id": "p4", "text": "Rinse grains thoroughly" },
+        { "id": "p5", "text": "Cook large batch in rice cooker or pot" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Roast Veggies",
+      "points": [
+        { "id": "p6", "text": "Chop all veggies to similar size" },
+        { "id": "p7", "text": "Toss with oil, salt, pepper" },
+        { "id": "p8", "text": "Roast at 400°F (200°C) for 20 mins" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "ask1",
+      "type": "ask",
+      "title": "Are veggies soft and roasted?",
+      "points": [],
+      "alternativeTargetId": "s4", 
+      "areAnswersSwapped": true 
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Prep Protein",
+      "points": [
+        { "id": "p9", "text": "Season protein simply" },
+        { "id": "p10", "text": "Bake or pan-fry until cooked through" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "ask2",
+      "type": "ask",
+      "title": "Using store-bought sauce?",
+      "points": [],
+      "alternativeTargetId": "s6", 
+      "areAnswersSwapped": false 
+    },
+    {
+      "id": "s5_sauce",
+      "type": "task",
+      "title": "Make Homemade Sauce",
+      "points": [
+        { "id": "p_s1", "text": "Mix soy sauce, ginger, garlic" },
+        { "id": "p_s2", "text": "Simmer until thickened" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Portion",
+      "points": [
+        { "id": "p11", "text": "Divide into 3 containers" },
+        { "id": "p12", "text": "Add sauce" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s7",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

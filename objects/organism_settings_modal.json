@@ -1,0 +1,7 @@
+{
+  "id": "organism:settings_modal",
+  "type": "organism",
+  "parent_id": "screen:main_layout",
+  "children_ids": ["molecule:settings_header", "molecule:settings_list"],
+  "locked": false
+}

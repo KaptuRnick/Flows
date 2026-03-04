@@ -1,0 +1,7 @@
+{
+  "id": "component:flow_card",
+  "type": "component",
+  "parent_id": "container:flows_grid",
+  "children_ids": ["atom:btn_start"],
+  "locked": true
+}

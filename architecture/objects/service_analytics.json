@@ -1,0 +1,8 @@
+{
+  "id": "service:analytics",
+  "type": "service",
+  "parent_id": "domain:analytics",
+  "children_ids": [],
+  "locked": false,
+  "description": "Handles event logging, sync queue, and geo-location."
+}

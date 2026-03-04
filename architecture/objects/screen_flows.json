@@ -1,0 +1,7 @@
+{
+  "id": "screen:flows",
+  "type": "screen",
+  "parent_id": "domain:main",
+  "children_ids": ["container:flows_grid"],
+  "locked": true
+}

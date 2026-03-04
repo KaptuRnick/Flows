@@ -1,0 +1,7 @@
+{
+  "id": "component:button_settings",
+  "type": "molecule",
+  "parent_id": "component:actions_group",
+  "children_ids": ["atom:icon_gear"],
+  "locked": false
+}

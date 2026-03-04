@@ -1,0 +1,7 @@
+{
+  "id": "container:flows_grid",
+  "type": "container",
+  "parent_id": "screen:flows",
+  "children_ids": ["component:flow_card"],
+  "locked": true
+}

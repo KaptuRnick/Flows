@@ -1,0 +1,147 @@
+{
+  "type": "flow",
+  "id": "c11",
+  "name": "Laundry Preparation",
+  "category": "HOUSEHOLD",
+  "author": "User",
+  "source": "personal",
+  "isOfficial": false,
+  "createdAt": 1740775122000,
+  "steps": [
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Laundry Preparation",
+      "points": [
+        { "id": "p1", "text": "Load dirty Underwear into the machine drum" },
+        { "id": "p2", "text": "Load dirty Work clothes into the machine drum" },
+        { "id": "p3", "text": "Load dirty T-shirts into the machine drum" },
+        { "id": "p4", "text": "Load dirty Pants into the machine drum" },
+        { "id": "p5", "text": "Load dirty Sweaters into the machine drum" }
+      ],
+      "alternativeTargetId": null,
+      "index": 1,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask1",
+      "type": "ask",
+      "title": "Does the load contain a mix of dark and light colors?",
+      "points": [],
+      "alternativeTargetId": "s3",
+      "areAnswersSwapped": false,
+      "index": 2,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s2_color",
+      "type": "task",
+      "title": "Color Protection",
+      "points": [
+        { "id": "p6", "text": "Add a color collector sheet to the drum" }
+      ],
+      "alternativeTargetId": null,
+      "index": 3,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Machine Startup",
+      "points": [
+        { "id": "p7", "text": "Close the machine door firmly" },
+        { "id": "p8", "text": "Press the Power button" }
+      ],
+      "alternativeTargetId": null,
+      "index": 4,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask2",
+      "type": "ask",
+      "title": "Is the load composed strictly of white underwear and towels?",
+      "points": [],
+      "alternativeTargetId": "ask3",
+      "areAnswersSwapped": false,
+      "index": 5,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s4_cotton",
+      "type": "task",
+      "title": "Select Cotton program",
+      "points": [
+        { "id": "p9", "text": "Select Cotton program at 60 degrees" }
+      ],
+      "alternativeTargetId": "s5_aca",
+      "index": 6,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask3",
+      "type": "ask",
+      "title": "Does the load contain colored t-shirts or work clothes?",
+      "points": [],
+      "alternativeTargetId": "s4_delicate",
+      "areAnswersSwapped": false,
+      "index": 7,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s4_mix",
+      "type": "task",
+      "title": "Select Mix program",
+      "points": [
+        { "id": "p10", "text": "Select Mix program at 40 degrees" }
+      ],
+      "alternativeTargetId": "s5_aca",
+      "index": 8,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s4_delicate",
+      "type": "task",
+      "title": "Select Delicate program",
+      "points": [
+        { "id": "p11", "text": "Select Delicate program at 30 degrees" }
+      ],
+      "alternativeTargetId": null,
+      "index": 9,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s5_aca",
+      "type": "task",
+      "title": "Adding Cleaning Agents",
+      "points": [
+        { "id": "p12", "text": "Put the laundry detergent into the main wash compartment" },
+        { "id": "p13", "text": "Put the fabric softener into the softener compartment" }
+      ],
+      "alternativeTargetId": null,
+      "index": 10,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Start",
+      "points": [
+        { "id": "p14", "text": "Press the Start button" }
+      ],
+      "alternativeTargetId": null,
+      "index": 11,
+      "original_visual": null,
+      "user_visual": null
+    }
+  ]
+}

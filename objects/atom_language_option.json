@@ -1,0 +1,7 @@
+{
+  "id": "atom:language_option",
+  "type": "atom",
+  "parent_id": "molecule:settings_language_list",
+  "children_ids": [],
+  "locked": false
+}

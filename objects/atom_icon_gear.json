@@ -1,0 +1,7 @@
+{
+  "id": "atom:icon_gear",
+  "type": "atom",
+  "parent_id": "component:button_settings",
+  "children_ids": [],
+  "locked": false
+}

@@ -1,0 +1,110 @@
+{
+  "type": "flow",
+  "id": "m1",
+  "name": "Clean Pump Filter (EcoBubble)",
+  "category": "CLEANING",
+  "author": "Samsung",
+  "isOfficial": true,
+  "brand": "Samsung",
+  "productLine": "Washing Machines",
+  "model": "WW80 Series",
+  "source": "manual",
+  "createdAt": 1708425600000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Preparation",
+      "points": [
+        { "id": "p1", "text": "Turn off the washing machine" },
+        { "id": "p2", "text": "Unplug the power cord" },
+        { "id": "p3", "text": "Prepare a towel and a large bowl" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Open Cover",
+      "points": [
+        { "id": "p4", "text": "Locate the filter cover (bottom right)" },
+        { "id": "p5", "text": "Press the top of the cover to open" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Drain Water",
+      "points": [
+        { "id": "p6", "text": "Pull out the emergency drain tube" },
+        { "id": "p7", "text": "Remove the tube cap" },
+        { "id": "p8", "text": "Let water flow into the bowl" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "ask1",
+      "type": "ask",
+      "title": "Has the water stopped flowing completely?",
+      "points": [],
+      "alternativeTargetId": "s4", 
+      "areAnswersSwapped": true 
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Remove Filter",
+      "points": [
+        { "id": "p9", "text": "Reinsert the drain tube" },
+        { "id": "p10", "text": "Turn the pump filter knob counter-clockwise" },
+        { "id": "p11", "text": "Pull out the filter assembly" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "ask2",
+      "type": "ask",
+      "title": "Is the filter visibly clean?",
+      "points": [],
+      "alternativeTargetId": "s6", 
+      "areAnswersSwapped": false 
+    },
+    {
+      "id": "s5_clean",
+      "type": "task",
+      "title": "Clean Filter",
+      "points": [
+        { "id": "p_c1", "text": "Remove any lint or debris" },
+        { "id": "p_c2", "text": "Wash under running water" },
+        { "id": "p_c3", "text": "Check inside the pump housing for coins/buttons" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Reassemble",
+      "points": [
+        { "id": "p12", "text": "Insert the filter back" },
+        { "id": "p13", "text": "Turn knob clockwise until tight" },
+        { "id": "p14", "text": "Close the filter cover" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s7",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

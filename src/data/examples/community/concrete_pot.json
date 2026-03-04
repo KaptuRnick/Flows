@@ -1,0 +1,80 @@
+{
+  "type": "flow",
+  "id": "c7",
+  "name": "Creative Concrete Pot",
+  "category": "CRAFTS",
+  "author": "ArtisticSoul",
+  "source": "community",
+  "isOfficial": false,
+  "createdAt": 1709251200000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Prepare Molds",
+      "points": [
+        { "id": "p1", "text": "Select outer and inner containers" },
+        { "id": "p2", "text": "Grease inside of outer mold" },
+        { "id": "p3", "text": "Grease outside of inner mold" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Mix Concrete",
+      "points": [
+        { "id": "p4", "text": "Use fine concrete mix" },
+        { "id": "p5", "text": "Add water gradually" },
+        { "id": "p6", "text": "Aim for peanut butter consistency" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Pour & Set",
+      "points": [
+        { "id": "p7", "text": "Fill outer mold halfway" },
+        { "id": "p8", "text": "Insert inner mold and weigh it down" },
+        { "id": "p9", "text": "Tap sides to release bubbles" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Cure",
+      "points": [
+        { "id": "p10", "text": "Let sit for 24-48 hours" },
+        { "id": "p11", "text": "Keep moist if weather is hot" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Demold",
+      "points": [
+        { "id": "p12", "text": "Gently remove inner mold" },
+        { "id": "p13", "text": "Remove from outer mold" },
+        { "id": "p14", "text": "Sand rough edges" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s7",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

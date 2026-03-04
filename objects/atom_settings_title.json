@@ -1,0 +1,7 @@
+{
+  "id": "atom:settings_title",
+  "type": "atom",
+  "parent_id": "molecule:settings_header",
+  "children_ids": [],
+  "locked": false
+}

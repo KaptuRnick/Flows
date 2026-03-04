@@ -1,0 +1,8 @@
+{
+  "id": "service:comparison",
+  "type": "service",
+  "parent_id": "domain:analytics",
+  "children_ids": [],
+  "locked": false,
+  "description": "Calculates accuracy score between flow versions."
+}

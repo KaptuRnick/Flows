@@ -1,0 +1,7 @@
+{
+  "id": "container:app_header",
+  "type": "organism",
+  "parent_id": "screen:main_layout",
+  "children_ids": ["component:branding_group", "component:actions_group"],
+  "locked": false
+}

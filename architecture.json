@@ -1,0 +1,59 @@
+{
+  "project": {
+    "id": "flow-app-1",
+    "name": "Flow App",
+    "version": "1.1.0",
+    "last_updated": "2026-03-03T06:42:14-08:00"
+  },
+  "objects_index": {
+    "by_id": {
+      "domain:share": "objects/domain_share.json",
+      "screen:share_modal": "objects/screen_share_modal.json",
+      "container:share_content": "objects/container_share_content.json",
+      "molecule:share_link_section": "objects/molecule_share_link_section.json",
+      "molecule:share_collaboration_section": "objects/molecule_share_collaboration_section.json",
+      "atom:expiration_badge": "objects/atom_expiration_badge.json",
+      "atom:share_option_card": "objects/atom_share_option_card.json",
+      "container:app_header": "objects/container_app_header.json",
+      "component:branding_group": "objects/component_branding_group.json",
+      "component:actions_group": "objects/component_actions_group.json",
+      "component:button_feedback": "objects/component_button_feedback.json",
+      "component:button_settings": "objects/component_button_settings.json",
+      "atom:logo_box": "objects/atom_logo_box.json",
+      "atom:app_title": "objects/atom_app_title.json",
+      "atom:icon_lightbulb": "objects/atom_icon_lightbulb.json",
+      "atom:icon_gear": "objects/atom_icon_gear.json",
+      "organism:feedback_modal": "objects/organism_feedback_modal.json",
+      "molecule:feedback_header": "objects/molecule_feedback_header.json",
+      "atom:feedback_back_button": "objects/atom_feedback_back_button.json",
+      "atom:feedback_title": "objects/atom_feedback_title.json",
+      "molecule:feedback_body": "objects/molecule_feedback_body.json",
+      "atom:feedback_textarea": "objects/atom_feedback_textarea.json",
+      "molecule:feedback_footer": "objects/molecule_feedback_footer.json",
+      "atom:feedback_send_button": "objects/atom_feedback_send_button.json"
+    },
+    "by_type": {
+      "organism": ["container:app_header", "organism:feedback_modal"],
+      "molecule": [
+        "component:branding_group",
+        "component:actions_group",
+        "component:button_feedback",
+        "component:button_settings",
+        "molecule:feedback_header",
+        "molecule:feedback_body",
+        "molecule:feedback_footer"
+      ],
+      "atom": [
+        "atom:logo_box",
+        "atom:app_title",
+        "atom:icon_lightbulb",
+        "atom:icon_gear",
+        "atom:feedback_back_button",
+        "atom:feedback_title",
+        "atom:feedback_textarea",
+        "atom:feedback_send_button"
+      ]
+    }
+  },
+  "change_history": []
+}

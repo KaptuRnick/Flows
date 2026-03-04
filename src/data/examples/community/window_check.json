@@ -1,0 +1,46 @@
+{
+  "type": "flow",
+  "id": "c2",
+  "name": "Seasonal Window Check (Winter/Summer)",
+  "category": "HOME",
+  "author": "HomeMaster",
+  "source": "community",
+  "isOfficial": false,
+  "createdAt": 1709251200000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Inspect Seals",
+      "points": [
+        { "id": "p1", "text": "Check rubber seals for cracks" },
+        { "id": "p2", "text": "Clean seals with damp cloth" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Lubricate Hinges",
+      "points": [
+        { "id": "p3", "text": "Apply silicone spray to hinges" },
+        { "id": "p4", "text": "Open and close window to distribute" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s4",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

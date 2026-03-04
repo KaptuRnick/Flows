@@ -1,0 +1,7 @@
+{
+  "id": "screen:runner",
+  "type": "screen",
+  "parent_id": "domain:main",
+  "children_ids": [],
+  "locked": true
+}

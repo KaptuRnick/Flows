@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-bg-accent: var(--bg-accent);
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-inverse: var(--text-inverse);
+  
+  --color-border-default: var(--border-default);
+  --color-border-hover: var(--border-hover);
+  
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-text: var(--status-success-text);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-text: var(--status-warning-text);
+  --color-status-error-bg: var(--status-error-bg);
+  --color-status-error-text: var(--status-error-text);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-info-text: var(--status-info-text);
+}
+
+@layer base {
+  :root {
+    /* Light Theme (Default) */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc; /* slate-50 */
+    --bg-tertiary: #f1f5f9; /* slate-100 */
+    --bg-accent: #ffffff; /* for elevated cards */
+    
+    --text-primary: #0f172a; /* slate-900 */
+    --text-secondary: #475569; /* slate-600 */
+    --text-tertiary: #94a3b8; /* slate-400 */
+    --text-inverse: #ffffff;
+    
+    --border-default: #e2e8f0; /* slate-200 */
+    --border-hover: #cbd5e1; /* slate-300 */
+    
+    /* Status Colors */
+    --status-success-bg: #ecfdf5; /* emerald-50 */
+    --status-success-text: #10b981; /* emerald-500 */
+    
+    --status-warning-bg: #fff7ed; /* orange-50 */
+    --status-warning-text: #f97316; /* orange-500 */
+    
+    --status-error-bg: #fef2f2; /* red-50 */
+    --status-error-text: #ef4444; /* red-500 */
+    
+    --status-info-bg: #eff6ff; /* blue-50 */
+    --status-info-text: #3b82f6; /* blue-500 */
+  }
+
+  :root.dark {
+    /* Dark Theme */
+    --bg-primary: #0f172a; /* slate-900 */
+    --bg-secondary: #1e293b; /* slate-800 */
+    --bg-tertiary: #334155; /* slate-700 */
+    --bg-accent: #1e293b; /* slate-800 */
+    
+    --text-primary: #f8fafc; /* slate-50 */
+    --text-secondary: #cbd5e1; /* slate-300 */
+    --text-tertiary: #64748b; /* slate-500 */
+    --text-inverse: #0f172a;
+    
+    --border-default: #334155; /* slate-700 */
+    --border-hover: #475569; /* slate-600 */
+    
+    /* Status Colors (Adjusted for Dark Mode) */
+    --status-success-bg: rgba(16, 185, 129, 0.1);
+    --status-success-text: #34d399; /* emerald-400 */
+    
+    --status-warning-bg: rgba(249, 115, 22, 0.1);
+    --status-warning-text: #fb923c; /* orange-400 */
+    
+    --status-error-bg: rgba(239, 68, 68, 0.1);
+    --status-error-text: #f87171; /* red-400 */
+    
+    --status-info-bg: rgba(59, 130, 246, 0.1);
+    --status-info-text: #60a5fa; /* blue-400 */
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+}

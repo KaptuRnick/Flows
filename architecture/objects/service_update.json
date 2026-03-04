@@ -1,0 +1,8 @@
+{
+  "id": "service:update",
+  "type": "service",
+  "parent_id": "domain:analytics",
+  "children_ids": [],
+  "locked": false,
+  "description": "Checks for updates and manages versioning logic."
+}

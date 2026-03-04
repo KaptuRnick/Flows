@@ -1,0 +1,6 @@
+{
+  "id": "molecule:share_collaboration_section",
+  "type": "molecule",
+  "parent_id": "container:share_content",
+  "children_ids": ["atom:share_option_card"]
+}

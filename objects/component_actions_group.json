@@ -1,0 +1,7 @@
+{
+  "id": "component:actions_group",
+  "type": "molecule",
+  "parent_id": "container:app_header",
+  "children_ids": ["component:button_feedback", "component:button_settings"],
+  "locked": false
+}

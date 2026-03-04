@@ -1,0 +1,7 @@
+{
+  "id": "component:branding_group",
+  "type": "molecule",
+  "parent_id": "container:app_header",
+  "children_ids": ["atom:logo_box", "atom:app_title"],
+  "locked": false
+}

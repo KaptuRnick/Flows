@@ -1,0 +1,7 @@
+{
+  "id": "atom:icon_lightbulb",
+  "type": "atom",
+  "parent_id": "component:button_feedback",
+  "children_ids": [],
+  "locked": false
+}

@@ -1,0 +1,11 @@
+{
+  "id": "domain:analytics",
+  "type": "domain",
+  "parent_id": "app:root",
+  "children_ids": [
+    "service:analytics",
+    "service:comparison",
+    "service:update"
+  ],
+  "locked": false
+}

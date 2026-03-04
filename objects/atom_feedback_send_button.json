@@ -1,0 +1,7 @@
+{
+  "id": "atom:feedback_send_button",
+  "type": "atom",
+  "parent_id": "molecule:feedback_footer",
+  "children_ids": [],
+  "locked": false
+}

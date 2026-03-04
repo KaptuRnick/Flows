@@ -1,0 +1,7 @@
+{
+  "id": "domain:main",
+  "type": "domain",
+  "parent_id": "app:root",
+  "children_ids": ["screen:flows", "screen:editor", "screen:todos", "screen:runner", "container:nav"],
+  "locked": true
+}

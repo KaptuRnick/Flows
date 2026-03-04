@@ -1,0 +1,38 @@
+{
+  "project": {
+    "id": "flowmaster_v1",
+    "name": "FlowMaster",
+    "version": "1.0.0",
+    "last_updated": "2026-02-26T08:26:48-08:00"
+  },
+  "objects_index": {
+    "by_id": {
+      "app:root": "objects/app_root.json",
+      "domain:main": "objects/domain_main.json",
+      "screen:flows": "objects/screen_flows.json",
+      "screen:editor": "objects/screen_editor.json",
+      "screen:todos": "objects/screen_todos.json",
+      "screen:runner": "objects/screen_runner.json",
+      "container:nav": "objects/container_nav.json",
+      "container:flows_grid": "objects/container_flows_grid.json",
+      "component:flow_card": "objects/component_flow_card.json",
+      "atom:btn_start": "objects/atom_btn_start.json",
+      "atom:btn_yes": "objects/atom_btn_yes.json",
+      "atom:btn_no": "objects/atom_btn_no.json",
+      "domain:analytics": "objects/domain_analytics.json",
+      "service:analytics": "objects/service_analytics.json",
+      "service:comparison": "objects/service_comparison.json",
+      "service:update": "objects/service_update.json"
+    },
+    "by_type": {
+      "app": ["app:root"],
+      "domain": ["domain:main", "domain:analytics"],
+      "screen": ["screen:flows", "screen:editor", "screen:todos", "screen:runner"],
+      "container": ["container:nav", "container:flows_grid"],
+      "component": ["component:flow_card"],
+      "atom": ["atom:btn_start", "atom:btn_yes", "atom:btn_no"],
+      "service": ["service:analytics", "service:comparison", "service:update"]
+    }
+  },
+  "change_history": []
+}

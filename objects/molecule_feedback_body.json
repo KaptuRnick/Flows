@@ -1,0 +1,7 @@
+{
+  "id": "molecule:feedback_body",
+  "type": "molecule",
+  "parent_id": "organism:feedback_modal",
+  "children_ids": ["atom:feedback_textarea"],
+  "locked": false
+}

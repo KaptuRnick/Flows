@@ -1,0 +1,7 @@
+{
+  "id": "atom:btn_start",
+  "type": "atom",
+  "parent_id": "component:flow_card",
+  "children_ids": [],
+  "locked": true
+}

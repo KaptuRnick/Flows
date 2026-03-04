@@ -1,0 +1,7 @@
+{
+  "id": "app:root",
+  "type": "app",
+  "parent_id": null,
+  "children_ids": ["domain:main"],
+  "locked": true
+}

@@ -1,0 +1,7 @@
+{
+  "id": "molecule:settings_language_list",
+  "type": "molecule",
+  "parent_id": "organism:settings_modal",
+  "children_ids": ["atom:language_option"],
+  "locked": false
+}

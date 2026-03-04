@@ -1,0 +1,66 @@
+{
+  "type": "flow",
+  "id": "c5",
+  "name": "Simple Pallet Shoe Rack",
+  "category": "MAKER",
+  "author": "WoodWorker",
+  "source": "community",
+  "isOfficial": false,
+  "createdAt": 1709251200000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Disassemble Pallet",
+      "points": [
+        { "id": "p1", "text": "Remove nails carefully" },
+        { "id": "p2", "text": "Sort planks by size" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Sand Wood",
+      "points": [
+        { "id": "p3", "text": "Use 80 grit sandpaper first" },
+        { "id": "p4", "text": "Finish with 120 grit" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Cut to Size",
+      "points": [
+        { "id": "p5", "text": "Measure desired width" },
+        { "id": "p6", "text": "Cut planks using saw" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Assemble",
+      "points": [
+        { "id": "p7", "text": "Screw shelves to side supports" },
+        { "id": "p8", "text": "Check for squareness" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s6",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

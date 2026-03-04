@@ -1,0 +1,108 @@
+{
+  "type": "flow",
+  "id": "c12",
+  "name": "KonMari Folding: Clothes",
+  "category": "ORGANIZATION",
+  "author": "SparkJoyFan",
+  "source": "community",
+  "isOfficial": false,
+  "createdAt": 1709596800000,
+  "steps": [
+    {
+      "id": "s1",
+      "type": "begin",
+      "title": "BEGIN",
+      "points": [],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "T-Shirts",
+      "points": [
+        { "id": "p1", "text": "Lay flat, smooth out wrinkles" },
+        { "id": "p2", "text": "Fold sides in to make a rectangle" },
+        { "id": "p3", "text": "Fold in half lengthwise (optional)" },
+        { "id": "p4", "text": "Fold in half or thirds" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "ask1",
+      "type": "ask",
+      "title": "Does it stand up on its own?",
+      "points": [],
+      "alternativeTargetId": "s2", 
+      "areAnswersSwapped": true 
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Pants/Jeans",
+      "points": [
+        { "id": "p5", "text": "Fold in half (one leg over other)" },
+        { "id": "p6", "text": "Tuck in the crotch part" },
+        { "id": "p7", "text": "Fold in half, leaving waistband gap" },
+        { "id": "p8", "text": "Fold in thirds" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Socks",
+      "points": [
+        { "id": "p9", "text": "Lay one sock on top of the other" },
+        { "id": "p10", "text": "Flatten them out" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "ask2",
+      "type": "ask",
+      "title": "Are they ankle/no-show socks?",
+      "points": [],
+      "alternativeTargetId": "s5_long", 
+      "areAnswersSwapped": false 
+    },
+    {
+      "id": "s5_ankle",
+      "type": "task",
+      "title": "Fold Ankle Socks",
+      "points": [
+        { "id": "p_a1", "text": "Fold in half once" },
+        { "id": "p_a2", "text": "Store upright in box" }
+      ],
+      "alternativeTargetId": "s6" 
+    },
+    {
+      "id": "s5_long",
+      "type": "task",
+      "title": "Fold Long Socks",
+      "points": [
+        { "id": "p11", "text": "Fold toe up by 1/3" },
+        { "id": "p12", "text": "Fold top down by 1/3" },
+        { "id": "p13", "text": "Fold in half to stand" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Underwear",
+      "points": [
+        { "id": "p14", "text": "Fold crotch up to waistband" },
+        { "id": "p15", "text": "Fold sides in to make square" },
+        { "id": "p16", "text": "Roll from bottom up (burrito)" }
+      ],
+      "alternativeTargetId": null
+    },
+    {
+      "id": "s7",
+      "type": "end",
+      "title": "END",
+      "points": [],
+      "alternativeTargetId": null
+    }
+  ]
+}

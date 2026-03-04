@@ -1,0 +1,12 @@
+{
+  "id": "screen:stats",
+  "type": "screen",
+  "parent_id": "domain:analytics",
+  "children_ids": [
+    "container:kpi_grid",
+    "container:sources_breakdown",
+    "container:community_impact",
+    "container:top_flows"
+  ],
+  "locked": false
+}

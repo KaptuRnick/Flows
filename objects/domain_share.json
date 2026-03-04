@@ -1,0 +1,5 @@
+{
+  "id": "domain:share",
+  "type": "domain",
+  "children_ids": ["screen:share_modal"]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "atom:app_title",
+  "type": "atom",
+  "parent_id": "component:branding_group",
+  "children_ids": [],
+  "locked": false
+}

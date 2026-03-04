@@ -1,0 +1,91 @@
+{
+  "component": "FlowEditor.tsx",
+  "description": "Atomic breakdown and structural mapping of the Flow Editor component.",
+  "structure": {
+    "atoms": {
+      "ConnectionHandle": {
+        "description": "Circular handles for creating connections (Input, Output, Alt-out).",
+        "variants": ["input", "output", "alt-out"],
+        "interactions": ["onMouseDown", "onTouchStart", "onClick"]
+      },
+      "ActionIcon": {
+        "description": "Functional icons for step/point manipulation.",
+        "types": ["Plus", "Trash2", "GripVertical", "ArrowLeftRight", "ThumbsUp", "ThumbsDown"]
+      },
+      "Textarea": {
+        "description": "AutoResizeTextarea for editing step titles and point descriptions.",
+        "component": "AutoResizeTextarea"
+      },
+      "StatusBadge": {
+        "description": "Visual indicators for step states.",
+        "variants": ["Orphaned Step", "Step Index", "START", "END"]
+      }
+    },
+    "molecules": {
+      "StepHeader": {
+        "description": "Top section of a step card containing title and primary actions.",
+        "elements": ["TypeIcon", "TitleTextarea", "DeleteButton"]
+      },
+      "PointItem": {
+        "description": "Individual point entry within a task step.",
+        "elements": ["BulletIndicator", "PointTextarea", "DeletePointButton"]
+      },
+      "LogicControls": {
+        "description": "Controls for managing step-specific logic.",
+        "elements": ["SwappedAnswersToggle", "AlternativePathIndicator"]
+      },
+      "SVGLine": {
+        "description": "Visual connection line between steps.",
+        "elements": ["Path", "Arrowhead", "DecisionIcon (ThumbsUp/Down)"]
+      }
+    },
+    "organisms": {
+      "EditorHeader": {
+        "description": "Sticky top bar for global flow actions.",
+        "elements": ["BackButton", "FlowNameEditor"]
+      },
+      "StepCard": {
+        "description": "The main interactive unit representing a step.",
+        "variants": ["Task", "Ask", "Begin", "End"],
+        "features": ["DragHandle", "ConnectionHandles", "ContentArea"]
+      },
+      "SVGCanvas": {
+        "description": "The background layer for rendering all flow connections.",
+        "logic": "renderLines()"
+      },
+      "StepList": {
+        "description": "The main scrollable container for steps.",
+        "features": ["InsertStepButtons", "DropIndicators", "AutoScroll"]
+      }
+    },
+    "logic_blocks": {
+      "AutoScrollEngine": {
+        "description": "Manages container scrolling when dragging near viewport edges.",
+        "state": ["scrollSpeedRef", "scrollRequestRef", "lastPointerPos"]
+      },
+      "ConnectionOrchestrator": {
+        "description": "Manages the creation and visualization of alternative paths.",
+        "modes": ["Drag-and-Drop", "Click-to-Connect"],
+        "state": ["dragSource", "dragTarget", "pendingConnectionSource"]
+      },
+      "ReorderEngine": {
+        "description": "Handles vertical reordering of steps via drag and drop.",
+        "state": ["dragSource (type: step)", "dropIndex"]
+      },
+      "ReachabilityAnalyzer": {
+        "description": "Computes reachable steps from START to identify orphans.",
+        "memoized": "reachableSteps"
+      },
+      "VirtualStepManager": {
+        "description": "Injects virtual BEGIN and END steps for UI consistency.",
+        "memoized": "displaySteps"
+      }
+    },
+    "state_management": {
+      "persistence": ["steps", "flow"],
+      "focus_management": ["focusedStepId", "focusedPointId", "focusTrigger"],
+      "drag_tracking": ["dragSource", "dragTarget", "dropIndex", "mousePos"],
+      "spatial_refs": ["containerRef", "stepRefs", "topInHandleRefs", "bottomOutHandleRefs", "rightOutHandleRefs"]
+    }
+  }
+}

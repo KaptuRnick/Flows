@@ -1,0 +1,269 @@
+{
+  "type": "flow",
+  "id": "packing-checklist-001",
+  "name": "Travel Packing & Departure Checklist",
+  "category": "TRAVEL",
+  "author": "FLOWS",
+  "source": "personal",
+  "isOfficial": true,
+  "createdAt": 1740774569000,
+  "steps": [
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Documents and money",
+      "points": [
+        { "id": "p1", "text": "ID card" },
+        { "id": "p2", "text": "Payment card" },
+        { "id": "p3", "text": "Paper cash" }
+      ],
+      "alternativeTargetId": null,
+      "index": 1,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Electronics and power",
+      "points": [
+        { "id": "p4", "text": "Phone" },
+        { "id": "p5", "text": "Charger" },
+        { "id": "p6", "text": "Power bank" }
+      ],
+      "alternativeTargetId": null,
+      "index": 2,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Personal hygiene",
+      "points": [
+        { "id": "p7", "text": "Toothbrush" },
+        { "id": "p8", "text": "Toothpaste" },
+        { "id": "p9", "text": "Deodorant" },
+        { "id": "p10", "text": "Shower gel" }
+      ],
+      "alternativeTargetId": null,
+      "index": 3,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Underwear and sleepwear",
+      "points": [
+        { "id": "p11", "text": "Underwear" },
+        { "id": "p12", "text": "Socks" },
+        { "id": "p13", "text": "Sleep shirt" }
+      ],
+      "alternativeTargetId": null,
+      "index": 4,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask1",
+      "type": "ask",
+      "title": "Does the forecast predict sun or temperature above 20 degrees Celsius?",
+      "points": [],
+      "alternativeTargetId": "ask2",
+      "areAnswersSwapped": false,
+      "index": 5,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Sun equipment",
+      "points": [
+        { "id": "p14", "text": "Sunglasses" },
+        { "id": "p15", "text": "UV sunscreen" },
+        { "id": "p16", "text": "Sun hat" }
+      ],
+      "alternativeTargetId": null,
+      "index": 6,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask2",
+      "type": "ask",
+      "title": "Is rain forecasted?",
+      "points": [],
+      "alternativeTargetId": "ask3",
+      "areAnswersSwapped": false,
+      "index": 7,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s7",
+      "type": "task",
+      "title": "Rain equipment",
+      "points": [
+        { "id": "p17", "text": "Rain jacket" },
+        { "id": "p18", "text": "Umbrella" },
+        { "id": "p19", "text": "Spare pair of shoes" }
+      ],
+      "alternativeTargetId": null,
+      "index": 8,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask3",
+      "type": "ask",
+      "title": "Will the temperature drop below 5 degrees Celsius?",
+      "points": [],
+      "alternativeTargetId": "ask4",
+      "areAnswersSwapped": false,
+      "index": 9,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s8",
+      "type": "task",
+      "title": "Cold weather equipment",
+      "points": [
+        { "id": "p20", "text": "Warm hat" },
+        { "id": "p21", "text": "Gloves" },
+        { "id": "p22", "text": "Scarf" }
+      ],
+      "alternativeTargetId": null,
+      "index": 10,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask4",
+      "type": "ask",
+      "title": "Do you plan to swim in a pool or open water?",
+      "points": [],
+      "alternativeTargetId": "ask5",
+      "areAnswersSwapped": false,
+      "index": 11,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s9",
+      "type": "task",
+      "title": "Swimming equipment",
+      "points": [
+        { "id": "p23", "text": "Swimsuit" },
+        { "id": "p24", "text": "Swimming trunks" },
+        { "id": "p25", "text": "Flip flops" },
+        { "id": "p26", "text": "Quick dry towel" }
+      ],
+      "alternativeTargetId": null,
+      "index": 12,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask5",
+      "type": "ask",
+      "title": "Do you plan a formal outing to a theater or restaurant?",
+      "points": [],
+      "alternativeTargetId": "ask6",
+      "areAnswersSwapped": false,
+      "index": 13,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s10",
+      "type": "task",
+      "title": "Formal equipment",
+      "points": [
+        { "id": "p27", "text": "Collared shirt" },
+        { "id": "p28", "text": "Formal pants" },
+        { "id": "p29", "text": "Waist belt" }
+      ],
+      "alternativeTargetId": null,
+      "index": 14,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask6",
+      "type": "ask",
+      "title": "Are you going for winter sports?",
+      "points": [],
+      "alternativeTargetId": "ask7",
+      "areAnswersSwapped": false,
+      "index": 15,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s11",
+      "type": "task",
+      "title": "Ski equipment",
+      "points": [
+        { "id": "p30", "text": "Goggles" },
+        { "id": "p31", "text": "Ski socks" },
+        { "id": "p32", "text": "Helmet" }
+      ],
+      "alternativeTargetId": null,
+      "index": 16,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask7",
+      "type": "ask",
+      "title": "Does the accommodation require own bedding?",
+      "points": [],
+      "alternativeTargetId": "ask8",
+      "areAnswersSwapped": false,
+      "index": 17,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s12",
+      "type": "task",
+      "title": "Lodging equipment",
+      "points": [
+        { "id": "p33", "text": "Sleeping bag" },
+        { "id": "p34", "text": "Travel pillow" }
+      ],
+      "alternativeTargetId": null,
+      "index": 18,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "ask8",
+      "type": "ask",
+      "title": "Are you leaving home for more than two days?",
+      "points": [],
+      "alternativeTargetId": "s14",
+      "areAnswersSwapped": false,
+      "index": 19,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s13",
+      "type": "task",
+      "title": "Home security",
+      "points": [
+        { "id": "p35", "text": "Close main water valve" },
+        { "id": "p36", "text": "Unplug iron" },
+        { "id": "p37", "text": "Unplug electric kettle" }
+      ],
+      "alternativeTargetId": null,
+      "index": 20,
+      "original_visual": null,
+      "user_visual": null
+    }
+  ]
+}

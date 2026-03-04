@@ -1,0 +1,7 @@
+{
+  "id": "container:nav",
+  "type": "container",
+  "parent_id": "domain:main",
+  "children_ids": [],
+  "locked": true
+}

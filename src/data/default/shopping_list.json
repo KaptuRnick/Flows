@@ -1,0 +1,306 @@
+{
+  "type": "flow",
+  "id": "shopping-list-001",
+  "name": "Weekly Grocery Run",
+  "category": "SHOPPING",
+  "author": "FLOWS",
+  "source": "personal",
+  "isOfficial": true,
+  "createdAt": 1709251200000,
+  "steps": [
+    {
+      "id": "s2",
+      "type": "task",
+      "title": "Bakery",
+      "points": [
+        { "id": "p1", "text": "Toast bread" }
+      ],
+      "alternativeTargetId": null,
+      "index": 1,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s3",
+      "type": "task",
+      "title": "Fruits",
+      "points": [
+        { "id": "p2", "text": "Kiwi" },
+        { "id": "p3", "text": "Watermelon" },
+        { "id": "p4", "text": "Oranges" },
+        { "id": "p5", "text": "Pomelo" },
+        { "id": "p6", "text": "Tangerines" },
+        { "id": "p7", "text": "Apples" },
+        { "id": "p8", "text": "Lemons" },
+        { "id": "p9", "text": "Loose bananas" },
+        { "id": "p10", "text": "Grapes" },
+        { "id": "p11", "text": "Seasonal fruits" },
+        { "id": "p12", "text": "Loose raspberries" },
+        { "id": "p13", "text": "Strawberries" }
+      ],
+      "alternativeTargetId": null,
+      "index": 2,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s4",
+      "type": "task",
+      "title": "Vegetables",
+      "points": [
+        { "id": "p14", "text": "Cucumber" },
+        { "id": "p15", "text": "Tomatoes" },
+        { "id": "p16", "text": "Cherry tomatoes" },
+        { "id": "p17", "text": "Radishes?" },
+        { "id": "p18", "text": "Olives" },
+        { "id": "p19", "text": "Tomato paste" },
+        { "id": "p20", "text": "Bell pepper" },
+        { "id": "p21", "text": "Carrots" },
+        { "id": "p22", "text": "Onions" }
+      ],
+      "alternativeTargetId": null,
+      "index": 3,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s5",
+      "type": "task",
+      "title": "Sweet Pantry",
+      "points": [
+        { "id": "p23", "text": "Strawberry jam" },
+        { "id": "p24", "text": "Nutella" },
+        { "id": "p25", "text": "Honey" },
+        { "id": "p26", "text": "Pressed juice carton" }
+      ],
+      "alternativeTargetId": null,
+      "index": 4,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s6",
+      "type": "task",
+      "title": "Dried Fruits & Nuts",
+      "points": [
+        { "id": "p27", "text": "Cashews" },
+        { "id": "p28", "text": "Raisins" },
+        { "id": "p29", "text": "Cranberries" },
+        { "id": "p30", "text": "Mayonnaise" }
+      ],
+      "alternativeTargetId": null,
+      "index": 5,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s7",
+      "type": "task",
+      "title": "Hot Drinks",
+      "points": [
+        { "id": "p31", "text": "Coffee" },
+        { "id": "p32", "text": "Tea" },
+        { "id": "p33", "text": "Fruit tea" }
+      ],
+      "alternativeTargetId": null,
+      "index": 6,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s8",
+      "type": "task",
+      "title": "Meats & Dinner",
+      "points": [
+        { "id": "p34", "text": "Dinner meals" },
+        { "id": "p35", "text": "Kabanos sausages" },
+        { "id": "p36", "text": "Sausages" },
+        { "id": "p37", "text": "Ham" },
+        { "id": "p38", "text": "Bacon" }
+      ],
+      "alternativeTargetId": null,
+      "index": 7,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s9",
+      "type": "task",
+      "title": "Dairy",
+      "points": [
+        { "id": "p39", "text": "Blue cheese" },
+        { "id": "p40", "text": "Mozzarella" },
+        { "id": "p41", "text": "Yellow cheese" },
+        { "id": "p42", "text": "Cream cheese" },
+        { "id": "p43", "text": "Cottage cheese" },
+        { "id": "p44", "text": "Almette" },
+        { "id": "p45", "text": "Sour cream" },
+        { "id": "p46", "text": "Saturday dinner" }
+      ],
+      "alternativeTargetId": null,
+      "index": 8,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s10",
+      "type": "task",
+      "title": "Yogurts",
+      "points": [
+        { "id": "p47", "text": "Actimel multivitamin" },
+        { "id": "p48", "text": "Fantasia yogurt" },
+        { "id": "p49", "text": "Danio" }
+      ],
+      "alternativeTargetId": null,
+      "index": 9,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s11",
+      "type": "task",
+      "title": "Kids Snacks",
+      "points": [
+        { "id": "p50", "text": "Milk slices" },
+        { "id": "p51", "text": "Kids bars" },
+        { "id": "p52", "text": "Kefir" },
+        { "id": "p53", "text": "Butter" }
+      ],
+      "alternativeTargetId": null,
+      "index": 10,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s12",
+      "type": "task",
+      "title": "Frozen Foods",
+      "points": [
+        { "id": "p54", "text": "Shrimp" },
+        { "id": "p55", "text": "Raspberries" },
+        { "id": "p56", "text": "Strawberries" },
+        { "id": "p57", "text": "Stir-fry mix" },
+        { "id": "p58", "text": "Fries" },
+        { "id": "p59", "text": "Ice cream" },
+        { "id": "p60", "text": "Casseroles" }
+      ],
+      "alternativeTargetId": null,
+      "index": 11,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s13",
+      "type": "task",
+      "title": "Dry Goods & Eggs",
+      "points": [
+        { "id": "p61", "text": "Milk" },
+        { "id": "p62", "text": "Flour" },
+        { "id": "p63", "text": "Sugar" },
+        { "id": "p64", "text": "Salt" },
+        { "id": "p65", "text": "Free-range eggs" }
+      ],
+      "alternativeTargetId": null,
+      "index": 12,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s14",
+      "type": "task",
+      "title": "Household & Cleaning",
+      "points": [
+        { "id": "p66", "text": "Paper towels" },
+        { "id": "p67", "text": "Toilet paper" },
+        { "id": "p68", "text": "Chips/Snacks" },
+        { "id": "p69", "text": "Trash bags 60L" },
+        { "id": "p70", "text": "AA Batteries" },
+        { "id": "p71", "text": "AAA Batteries" }
+      ],
+      "alternativeTargetId": null,
+      "index": 13,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s15",
+      "type": "task",
+      "title": "Second Breakfast",
+      "points": [
+        { "id": "p72", "text": "Protein bars" },
+        { "id": "p73", "text": "Fruit pouches" }
+      ],
+      "alternativeTargetId": null,
+      "index": 14,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s16",
+      "type": "task",
+      "title": "Breakfast Cereals",
+      "points": [
+        { "id": "p74", "text": "Chocolate flakes" },
+        { "id": "p75", "text": "Cheerios" },
+        { "id": "p76", "text": "Oatmeal" }
+      ],
+      "alternativeTargetId": null,
+      "index": 15,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s17",
+      "type": "task",
+      "title": "Healthy Cereals",
+      "points": [
+        { "id": "p77", "text": "Muesli" },
+        { "id": "p78", "text": "Granola" }
+      ],
+      "alternativeTargetId": null,
+      "index": 16,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s18",
+      "type": "task",
+      "title": "Pasta, Rice, Grains",
+      "points": [
+        { "id": "p79", "text": "Pasta" },
+        { "id": "p80", "text": "Rice" },
+        { "id": "p81", "text": "Grains" }
+      ],
+      "alternativeTargetId": null,
+      "index": 17,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s19",
+      "type": "task",
+      "title": "Hygiene",
+      "points": [
+        { "id": "p82", "text": "Toothpaste" },
+        { "id": "p83", "text": "Mouthwash" },
+        { "id": "p84", "text": "Wet wipes" }
+      ],
+      "alternativeTargetId": null,
+      "index": 18,
+      "original_visual": null,
+      "user_visual": null
+    },
+    {
+      "id": "s20",
+      "type": "task",
+      "title": "Salty Snacks",
+      "points": [
+        { "id": "p85", "text": "Chips" }
+      ],
+      "alternativeTargetId": null,
+      "index": 19,
+      "original_visual": null,
+      "user_visual": null
+    }
+  ]
+}
