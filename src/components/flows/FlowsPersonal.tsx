@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { useApp } from '../../store';
-import { Plus, Play, Trash2, Edit, ArrowRight, CheckCircle2, Circle, AlertTriangle, Share2, FileCode, Download } from 'lucide-react';
+import { Play, Share2, AlertTriangle, CloudUpload, Check } from 'lucide-react';
 import { cn, getFlowError, s } from '../../lib/utils';
 import { UpdateService } from '../../services/updateService';
+import { FirebaseService } from '../../services/firebaseService';
+import { useAuth } from '../../services/authService';
 import { FlowUpdateModal } from './FlowUpdateModal';
 import { ShareModal } from '../share/ShareModal';
 import { Flow } from '../../types';
@@ -13,13 +15,17 @@ interface FlowsPersonalProps {
 }
 
 export const FlowsPersonal: React.FC<FlowsPersonalProps> = ({ onEditFlow, onStartTodo }) => {
-  const { flows, updateFlow, startTodo, exportFlow } = useApp();
+  const { flows, updateFlow, startTodo } = useApp();
+  const { user } = useAuth();
+  
   const [updateModal, setUpdateModal] = useState<{ isOpen: boolean, currentFlow: Flow | null, newFlow: Flow | null }>({
     isOpen: false,
     currentFlow: null,
     newFlow: null
   });
   const [shareItem, setShareItem] = useState<Flow | null>(null);
+  const [publishingId, setPublishingId] = useState<string | null>(null);
+  const [publishedIds, setPublishedIds] = useState<Set<string>>(new Set());
 
   const handleInteraction = async (flowId: string, action: 'start' | 'edit') => {
     const flow = flows.find(f => f.id === flowId);
@@ -50,6 +56,32 @@ export const FlowsPersonal: React.FC<FlowsPersonalProps> = ({ onEditFlow, onStar
       if (todoId) onStartTodo(todoId);
     } else {
       onEditFlow(flowId);
+    }
+  };
+
+  const handlePublish = async (e: React.MouseEvent, flow: Flow) => {
+    e.stopPropagation();
+    if (!user) {
+      alert("Please sign in to publish your flows to the community.");
+      return;
+    }
+
+    setPublishingId(flow.id);
+    try {
+      await FirebaseService.publishToCommunity(flow, user.uid);
+      setPublishedIds(prev => new Set(prev).add(flow.id));
+      setTimeout(() => {
+        setPublishedIds(prev => {
+          const next = new Set(prev);
+          next.delete(flow.id);
+          return next;
+        });
+      }, 3000);
+    } catch (error) {
+      console.error("Failed to publish:", error);
+      alert("Error publishing flow. Please try again.");
+    } finally {
+      setPublishingId(null);
     }
   };
 
@@ -104,13 +136,14 @@ export const FlowsPersonal: React.FC<FlowsPersonalProps> = ({ onEditFlow, onStar
         {flows.map(flow => {
           const error = getFlowError(flow.steps);
           const hasError = error.type !== 'none';
-          const fileName = `${flow.id}.flow`;
+          const isPublishing = publishingId === flow.id;
+          const isPublished = publishedIds.has(flow.id);
           
           return (
           <div 
             key={flow.id} 
             onClick={() => handleInteraction(flow.id, 'edit')}
-            className={s("flow:card", "bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between gap-3 group transition-all cursor-pointer w-full")}
+            className={s("flow:card", "bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between gap-3 group transition-all cursor-pointer w-full hover:border-accent-primary/50")}
           >
             <div className="flex-1 min-w-0">
               <h3 className={s("flow:title", "text-sm font-bold text-slate-900 truncate leading-tight")}>{flow.name}</h3>
@@ -135,6 +168,20 @@ export const FlowsPersonal: React.FC<FlowsPersonalProps> = ({ onEditFlow, onStar
             
             <div className="flex items-center gap-0.5 shrink-0">
               <button
+                onClick={(e) => handlePublish(e, flow)}
+                disabled={isPublishing || isPublished}
+                className={cn(
+                  "p-1.5 rounded-lg transition-all",
+                  isPublished 
+                    ? "text-emerald-500 bg-emerald-50" 
+                    : "text-slate-300 hover:text-accent-primary hover:bg-accent-primary/10"
+                )}
+                title="Publish to Community"
+              >
+                {isPublished ? <Check size={16} /> : <CloudUpload size={16} className={cn(isPublishing && "animate-bounce")} />}
+              </button>
+              
+              <button
                 onClick={(e) => {
                   e.stopPropagation();
                   setShareItem(flow);
@@ -144,6 +191,7 @@ export const FlowsPersonal: React.FC<FlowsPersonalProps> = ({ onEditFlow, onStar
               >
                 <Share2 size={16} />
               </button>
+              
               <button
                 onClick={(e) => {
                   e.stopPropagation();

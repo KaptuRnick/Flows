@@ -1,9 +1,8 @@
 import React from 'react';
 import { Flow } from '../../types';
-import { calculateAccuracy } from '../../services/flowComparisonService';
+import { FlowComparisonService } from '../../services/flowComparisonService';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertCircle, ArrowRight, Check, X, GitCompare } from 'lucide-react';
-import { cn } from '../../lib/utils';
 
 interface FlowUpdateModalProps {
   isOpen: boolean;
@@ -22,7 +21,7 @@ export const FlowUpdateModal: React.FC<FlowUpdateModalProps> = ({
 }) => {
   if (!isOpen) return null;
 
-  const accuracy = calculateAccuracy(newFlow, currentFlow);
+  const accuracy = FlowComparisonService.calculateAccuracy(newFlow, currentFlow);
   const diffPercent = Math.round((1 - accuracy) * 100);
 
   return (
