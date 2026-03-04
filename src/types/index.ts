@@ -1,4 +1,18 @@
-import { StepType, FlowCategory } from './index';
+export type StepType = 'task' | 'ask' | 'end' | 'begin';
+
+export type FlowCategory = 
+  | 'EMERGENCY' 
+  | 'HOME' 
+  | 'CLEANING' 
+  | 'WORKSHOP' 
+  | 'MAKER' 
+  | 'TECH' 
+  | 'CRAFTS' 
+  | 'KITCHEN' 
+  | 'FAMILY' 
+  | 'OUTDOORS' 
+  | 'HEALTH' 
+  | 'ORGANIZATION';
 
 export interface Point {
   id: string;

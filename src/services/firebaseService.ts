@@ -32,7 +32,7 @@ export const FirebaseService = {
     const flowId = flow.id || doc(collection(db, COMMUNITY_COLLECTION)).id;
     const flowRef = doc(db, COMMUNITY_COLLECTION, flowId);
     
-    // Prepare data for Firestore (removes potential undefined fields)
+    // Prepare data for Firestore
     const flowData = {
       ...flow,
       id: flowId,
@@ -40,7 +40,7 @@ export const FirebaseService = {
       publishedAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
       isShared: true,
-      source: 'community',
+      source: 'community' as const,
       communityStats: {
         uses: 0,
         likes: 0,
@@ -68,10 +68,10 @@ export const FirebaseService = {
     if (!snap.exists()) return null;
     
     const data = snap.data();
-    // Convert Firestore Timestamp to number if needed
     return {
       ...data,
-      createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toMillis() : data.createdAt,
+      id: snap.id,
+      createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toMillis() : (data.createdAt || Date.now()),
     } as Flow;
   },
 
@@ -80,18 +80,17 @@ export const FirebaseService = {
    */
   getCommunityFlows: async (category?: FlowCategory): Promise<Flow[]> => {
     const flowsRef = collection(db, COMMUNITY_COLLECTION);
-    let q = query(flowsRef, orderBy('publishedAt', 'desc'), limit(50));
-    
-    if (category) {
-      q = query(flowsRef, where('category', '==', category), orderBy('publishedAt', 'desc'), limit(50));
-    }
+    let q = category 
+      ? query(flowsRef, where('category', '==', category), orderBy('publishedAt', 'desc'), limit(50))
+      : query(flowsRef, orderBy('publishedAt', 'desc'), limit(50));
     
     const snap = await getDocs(q);
     return snap.docs.map(doc => {
       const data = doc.data();
       return {
         ...data,
-        createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toMillis() : data.createdAt,
+        id: doc.id,
+        createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toMillis() : (data.createdAt || Date.now()),
       } as Flow;
     });
   },
@@ -108,13 +107,8 @@ export const FirebaseService = {
       ...flow,
       isOfficial: true,
       brand: companyId,
-      source: 'manual',
-      publishedAt: serverTimestamp(),
-      businessMetadata: {
-        productModel: flow.model || 'N/A',
-        internalId: flow.id,
-        isArchived: false
-      }
+      source: 'manual' as const,
+      publishedAt: serverTimestamp()
     };
     
     await setDoc(manualRef, flowData);
@@ -126,7 +120,6 @@ export const FirebaseService = {
    * Logs execution history and updates stats for business/community flows
    */
   logExecution: async (historyEntry: HistoryEntry, companyId?: string): Promise<void> => {
-    // 1. Log anonymous event for aggregate statistics
     const eventRef = doc(collection(db, ANALYTICS_COLLECTION));
     await setDoc(eventRef, {
       ...historyEntry,
@@ -134,7 +127,6 @@ export const FirebaseService = {
       companyId: companyId || 'community'
     });
 
-    // 2. Update stats on the source flow document
     if (historyEntry.originFlowId) {
       const flowRef = companyId 
         ? doc(db, BUSINESS_COLLECTION, companyId, 'manuals', historyEntry.originFlowId)
@@ -144,25 +136,10 @@ export const FirebaseService = {
         await updateDoc(flowRef, {
           'communityStats.uses': increment(1),
           'communityStats.avgAccuracy': increment(historyEntry.accuracyScore || 0)
-          // Note: Real average requires keeping track of count separately (done via 'uses' increment)
         });
       } catch (e) {
         console.warn("Failed to update stats - flow might not exist in remote DB", e);
       }
     }
-  },
-
-  // --- CONVERSION & DOWNLOAD ---
-
-  /**
-   * Converts a DB record to a downloadable .flow JSON file
-   */
-  generateLocalJson: (flow: Flow): string => {
-    const exportData = {
-      ...flow,
-      source: 'local', // Mark as local for the user's device
-      exportedAt: Date.now()
-    };
-    return JSON.stringify(exportData, null, 2);
   }
 };
