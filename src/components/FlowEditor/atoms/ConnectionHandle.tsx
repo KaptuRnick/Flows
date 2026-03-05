@@ -5,6 +5,7 @@ import { useFlowEditor } from '../FlowEditorContext';
 import { DragSourceType } from '../types';
 import { ActionIcon } from './ActionIcon';
 import { Step } from '../../../types';
+import { s } from '../../../lib/styleRegistry';
 
 interface ConnectionHandleProps {
   step: Step;
@@ -37,8 +38,8 @@ export const ConnectionHandle: React.FC<ConnectionHandleProps> = ({ step, type, 
     if (isInput) {
       if (isVirtual) return { icon: undefined, color: undefined };
       return step.type === 'ask' 
-        ? { icon: HelpCircle, color: '#f97316' } // orange-500
-        : { icon: CheckCircle, color: '#10b981' }; // emerald-500
+        ? { icon: HelpCircle, color: '#9a3412' } // orange-900
+        : { icon: CheckCircle, color: '#1e3a8a' }; // blue-900 (for TASK)
     }
     if (step.type === 'task' || step.type === 'begin') {
       return { icon: isOutput ? ArrowDown : ArrowRight, color: undefined };
@@ -79,9 +80,9 @@ export const ConnectionHandle: React.FC<ConnectionHandleProps> = ({ step, type, 
       data-step-id={stepId}
       data-handle-type={type}
       className={cn(
-        "z-20",
-        (isInput && isVirtual) && "absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-3 bg-border-default rounded-full cursor-crosshair hover:bg-status-info-text transition-colors",
-        (isOutput || isAltOut || (isInput && !isVirtual)) && "absolute rounded-full bg-bg-primary border-2 border-border-default text-text-tertiary cursor-grab active:cursor-grabbing hover:scale-110 hover:border-status-info-text hover:text-status-info-text transition-all shadow-sm flex items-center justify-center touch-none",
+        "z-20 transition-all",
+        (isInput && isVirtual) && "absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-3 bg-slate-900 rounded-full cursor-crosshair hover:bg-blue-500 transition-colors",
+        (isOutput || isAltOut || (isInput && !isVirtual)) && cn("absolute rounded-full cursor-grab active:cursor-grabbing flex items-center justify-center touch-none", s("editor:node-handle")),
         isInput && !isVirtual && "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 cursor-pointer",
         isOutput && "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8",
         isAltOut && "top-1/2 -right-4 -translate-y-1/2 w-8 h-8",

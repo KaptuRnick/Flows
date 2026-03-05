@@ -141,17 +141,24 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
         if (!current) continue;
         
         const { step, index } = current;
-        const nextStep = displaySteps[index + 1];
-        const showDefault = !!nextStep;
         
-        if (showDefault && nextStep) {
+        // Logic for TASK: if it has an alternativeTargetId, the default connection is disabled.
+        // Logic for ASK: it always has both paths (default and alternative).
+        const hasActiveAlternative = !!step.alternativeTargetId;
+        const nextStep = displaySteps[index + 1];
+        const isTask = step.type === 'task' || step.type === 'begin';
+        
+        // Default connection is active if it exists AND (it's not a task with an active alternative)
+        const isDefaultActive = nextStep && !(isTask && hasActiveAlternative);
+
+        if (isDefaultActive && nextStep) {
             if (!reachable.has(nextStep.id)) {
                 reachable.add(nextStep.id);
                 queue.push(nextStep.id);
             }
         }
 
-        if (step.alternativeTargetId) {
+        if (hasActiveAlternative && step.alternativeTargetId) {
             const targetId = step.alternativeTargetId === virtualEndId ? virtualEndId : step.alternativeTargetId;
             if (!reachable.has(targetId)) {
                 reachable.add(targetId);

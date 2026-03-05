@@ -8,6 +8,7 @@ import { ConnectionHandle } from '../atoms/ConnectionHandle';
 import { ActionIcon } from '../atoms/ActionIcon';
 import { StepHeader } from '../molecules/StepHeader';
 import { PointItem } from '../molecules/PointItem';
+import { s } from '../../../lib/styleRegistry';
 
 interface StepCardProps {
   step: Step;
@@ -30,7 +31,7 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
           data-step-id={step.id}
           ref={el => stepRefs.current[step.id] = el}
           className={cn(
-            "relative rounded-xl border-2 transition-all w-[75%] min-h-[4rem] flex items-center justify-center bg-ink border-ink text-bg shadow-md",
+            "relative rounded-xl border-2 transition-all w-[75%] min-h-[4rem] flex items-center justify-center bg-slate-900 border-slate-900 text-white shadow-md",
             dragTarget === step.id ? "ring-4 ring-emerald-200 scale-[1.02]" : ""
           )}
           onClick={() => handleStepClick(step.id)}
@@ -60,18 +61,24 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
     );
   }
 
+  const isAsk = step.type === 'ask';
+  
+  // Dynamic styles based on step type - Strenghtened background colors
+  const cardStyles = isAsk 
+    ? "bg-orange-100/80 border-orange-900 text-orange-900" 
+    : "bg-blue-100/80 border-blue-900 text-blue-900";
+
   return (
     <div 
       ref={el => stepRefs.current[step.id] = el}
       data-step-id={step.id}
       className={cn(
-        "relative rounded-xl border-2 transition-all w-[75%] shadow-sm group",
-        step.type === 'ask' ? "bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800" : "bg-bg border-slate-100 dark:border-slate-800",
-        isOrphan ? "border-red-200 bg-red-50/20" : "",
+        "relative rounded-2xl border-2 transition-all w-[75%] shadow-md group",
+        cardStyles,
+        isOrphan ? "border-red-500 bg-red-100 grayscale-[0.5] opacity-80" : "",
         focusedStepId === step.id ? "ring-2 ring-blue-500 ring-offset-2" : "",
         dragSource?.stepId === step.id ? "opacity-50 scale-95" : "",
-        dragTarget === step.id ? "ring-4 ring-emerald-200 scale-[1.02]" : "",
-        isOrphan ? "grayscale-[0.5]" : ""
+        dragTarget === step.id ? "ring-4 ring-emerald-200 scale-[1.02]" : ""
       )}
       onClick={() => { setFocusedStepId(step.id); handleStepClick(step.id); }}
     >
@@ -90,22 +97,23 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
       <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 z-10">
         <button 
             onClick={(e) => { e.stopPropagation(); deleteStep(step.id); }}
-            className="w-8 h-8 bg-bg border-2 border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center shadow-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
+            className={cn("w-8 h-8 text-red-500", s("editor:action-button"))}
             title="Delete Step"
         >
             <ActionIcon icon={Trash2} size={18} />
         </button>
       </div>
 
-      {step.type === 'ask' && (
+      {isAsk && (
         <div className="absolute top-1/2 -right-4 translate-y-4 z-10">
           <button 
               onClick={(e) => { e.stopPropagation(); updateStep(step.id, { areAnswersSwapped: !step.areAnswersSwapped }); }}
               className={cn(
-                  "w-8 h-8 border-2 rounded-full flex items-center justify-center shadow-sm transition-all",
+                  "w-8 h-8",
+                  s("editor:action-button"),
                   step.areAnswersSwapped 
-                    ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800 text-amber-600 hover:bg-amber-100" 
-                    : "bg-bg border-slate-200 dark:border-slate-800 text-slate-400 hover:text-amber-600 hover:border-amber-200 hover:bg-amber-50"
+                    ? "bg-amber-50 text-amber-600" 
+                    : "bg-white text-slate-400"
               )}
               title="Swap Yes/No"
           >
@@ -115,7 +123,10 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
       )}
 
       <div 
-        className="absolute left-0 top-0 bottom-0 w-8 flex items-center justify-center cursor-grab active:cursor-grabbing text-slate-300 hover:text-slate-400 border-r border-slate-50 touch-none"
+        className={cn(
+          "absolute left-0 top-0 bottom-0 w-8 flex items-center justify-center cursor-grab active:cursor-grabbing border-r touch-none",
+          isAsk ? "border-orange-900/20 text-orange-900/40" : "border-blue-900/20 text-blue-900/40"
+        )}
         onMouseDown={(e) => handleDragStart(step.id, 'step', e)}
         onTouchStart={(e) => handleDragStart(step.id, 'step', e)}
       >
@@ -123,7 +134,6 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
       </div>
 
       <div className="p-4 pl-12">
-         {isOrphan && <StatusBadge type="orphan" />}
          <StepHeader step={step} />
 
          {step.type !== 'ask' && (
@@ -134,8 +144,8 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
               <button 
                   onClick={(e) => { e.stopPropagation(); addPoint(step.id); }}
                   className={cn(
-                    "flex items-center gap-2 text-xs font-medium py-1 px-2 rounded-lg transition-all ml-4",
-                    "text-blue-500 hover:text-blue-600 hover:bg-blue-50"
+                    "flex items-center gap-2 text-xs font-bold py-1 px-2 rounded-lg transition-all ml-4 border border-transparent active:bg-blue-200/50",
+                    isAsk ? "text-orange-900" : "text-blue-900"
                   )}
               >
                   <ActionIcon icon={Plus} size={14} />

@@ -7,10 +7,11 @@ import { SVGCanvas } from './SVGCanvas';
 import { ActionIcon } from '../atoms/ActionIcon';
 import { StatusBadge } from '../atoms/StatusBadge';
 import { ConfirmDialog } from '../../ConfirmDialog';
+import { s } from '../../../lib/styleRegistry';
 
 export const StepList: React.FC = () => {
   const { 
-    flow, displaySteps, dragSource, dropIndex, stepRefs, addStep, updateStep, deleteFlow, onBack,
+    flow, displaySteps, reachableSteps, dragSource, dropIndex, stepRefs, addStep, deleteFlow, onBack,
     containerRef, handleDragMove, handleDragEnd, forceUpdate 
   } = useFlowEditor();
 
@@ -46,32 +47,54 @@ export const StepList: React.FC = () => {
            />
         )}
 
-        {displaySteps.map((step, index) => (
-          <React.Fragment key={step.id}>
-            <StepCard step={step} index={index} />
-            {step.type !== 'end' && index < displaySteps.length - 1 && (
-              <div className="h-0 flex items-center justify-center relative z-30 w-[75%]">
-                <div className="relative flex items-center justify-center w-full">
-                  {/* Centered ADD Button */}
-                  <button
-                      onClick={() => addStep('task', index)}
-                      className="w-8 h-8 bg-emerald-500 text-white border-2 border-emerald-400 rounded-full flex items-center justify-center shadow-md transition-all hover:scale-110 z-10"
-                      title="Insert Step"
-                  >
-                      <ActionIcon icon={Plus} size={16} />
-                  </button>
+        {displaySteps.map((step, index) => {
+          const nextStep = displaySteps[index + 1];
+          const isTask = step.type === 'task' || step.type === 'begin';
+          const hasActiveAlternative = !!step.alternativeTargetId;
+          const isDefaultActive = nextStep && !(isTask && hasActiveAlternative);
+          
+          const nextStepIsOrphan = nextStep && nextStep.id !== 'virtual-end' && !reachableSteps.has(nextStep.id);
+
+          return (
+            <React.Fragment key={step.id}>
+              <StepCard step={step} index={index} />
+              
+              {step.type !== 'end' && index < displaySteps.length - 1 && (
+                <div className="h-0 flex items-center justify-center relative z-30 w-[75%]">
+                  <div className="relative flex items-center justify-center w-full">
+                    {/* Centered ADD Button */}
+                    {isDefaultActive && (
+                      <button
+                          onClick={() => addStep('task', index)}
+                          className={cn(
+                            "w-8 h-8 text-white",
+                            s("editor:action-button-green")
+                          )}
+                          title="Insert Step"
+                      >
+                          <ActionIcon icon={Plus} size={16} />
+                      </button>
+                    )}
+
+                    {/* Orphan Badge - Lowered and styled with border */}
+                    {nextStepIsOrphan && (
+                      <div className="absolute left-0 -translate-x-4 translate-y-2 whitespace-nowrap">
+                         <StatusBadge type="orphan" />
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
-          </React.Fragment>
-        ))}
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
 
       {/* Delete Flow Button */}
       <div className="mt-16 mb-8 flex justify-center">
         <button
           onClick={() => setShowDeleteConfirm(true)}
-          className="flex items-center gap-2 px-6 py-3 bg-red-50 text-red-600 border-2 border-red-100 rounded-2xl font-bold hover:bg-red-100 transition-all active:scale-95"
+          className="flex items-center gap-2 px-6 py-3 bg-red-50 text-red-600 border-2 border-red-100 rounded-2xl font-bold active:scale-95 transition-transform"
         >
           <Trash2 size={20} />
           Delete Flow

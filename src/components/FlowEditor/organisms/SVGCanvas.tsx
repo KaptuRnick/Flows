@@ -2,6 +2,15 @@ import React from 'react';
 import { useFlowEditor } from '../FlowEditorContext';
 import { SVGLine } from '../molecules/SVGLine';
 
+// Updated colors to be more sophisticated and less "neon"
+const COLORS = {
+  GREEN: '#166534', // emerald-800
+  RED: '#991b1b',   // red-800
+  BLUE: '#1e40af',  // blue-800
+  GRAY: '#64748b',  // slate-500
+  ORANGE: '#9a3412' // orange-900
+};
+
 const hslToHex = (h: number, s: number, l: number) => {
   l /= 100;
   const a = s * Math.min(l, 1 - l) / 100;
@@ -13,9 +22,10 @@ const hslToHex = (h: number, s: number, l: number) => {
   return `#${f(0)}${f(8)}${f(4)}`;
 };
 
+// More sophisticated color generation for generic lines
 const getStepColor = (index: number) => {
   const hue = (index * 137.508) % 360;
-  return hslToHex(hue, 85, 50);
+  return hslToHex(hue, 40, 45); // Lower saturation and lightness for a more professional look
 };
 
 export const SVGCanvas: React.FC = () => {
@@ -41,12 +51,17 @@ export const SVGCanvas: React.FC = () => {
     <svg className="absolute top-0 left-0 w-full h-full pointer-events-none z-0 overflow-visible">
       {displaySteps.map((step, index) => {
         const lines = [];
-        const color = getStepColor(index);
+        const genericColor = getStepColor(index);
 
         const nextStep = displaySteps[index + 1];
-        const showDefault = !!nextStep;
+        
+        // Logic for TASK: if it has an alternativeTargetId, the default connection is disabled.
+        // Logic for ASK: it always has both paths.
+        const hasActiveAlternative = !!step.alternativeTargetId;
+        const isTask = step.type === 'task' || step.type === 'begin';
+        const isDefaultActive = nextStep && !(isTask && hasActiveAlternative);
 
-        if (showDefault && nextStep) {
+        if (isDefaultActive && nextStep) {
            const bottomOutHandle = bottomOutHandleRefs.current[step.id];
            const nextTopInHandle = topInHandleRefs.current[nextStep.id];
            
@@ -60,11 +75,16 @@ export const SVGCanvas: React.FC = () => {
               const ex = endRect.left - containerRect.left + endRect.width / 2;
               const ey = endRect.top - containerRect.top + endRect.height / 2 + scrollTop;
               
+              let lineColor = COLORS.GRAY;
+              if (step.type === 'ask') {
+                  lineColor = step.areAnswersSwapped ? COLORS.RED : COLORS.GREEN;
+              }
+
               lines.push(
                 <SVGLine 
                   key={`default-${step.id}`}
                   sx={sx} sy={sy} ex={ex} ey={ey}
-                  color={step.type === 'ask' ? (step.areAnswersSwapped ? '#ef4444' : '#22c55e') : '#94a3b8'}
+                  color={lineColor}
                   type={step.type}
                   isSwapped={step.areAnswersSwapped}
                 />
@@ -101,7 +121,10 @@ export const SVGCanvas: React.FC = () => {
                   horizontalHit = `M ${sx} ${sy} L ${highwayX} ${sy}`;
               }
               
-              const lineColor = step.type === 'ask' ? (step.areAnswersSwapped ? '#22c55e' : '#ef4444') : color; 
+              let lineColor = genericColor;
+              if (step.type === 'ask') {
+                  lineColor = step.areAnswersSwapped ? COLORS.GREEN : COLORS.RED;
+              }
 
               lines.push(
                 <SVGLine 
