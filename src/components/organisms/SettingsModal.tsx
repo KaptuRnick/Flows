@@ -3,15 +3,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SettingsHeader } from '../molecules/SettingsHeader';
 import { SettingsList } from '../molecules/SettingsList';
 import { SettingsLanguageList } from '../molecules/SettingsLanguageList';
+import { Preferences } from '../molecules/Preferences';
+import { useApp } from '../../store';
+import { X } from 'lucide-react';
 
 interface SettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-type SettingsView = 'main' | 'language';
+type SettingsView = 'main' | 'language' | 'preferences';
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
+  const { preferences, updatePreferences } = useApp();
   const [view, setView] = useState<SettingsView>('main');
   const [selectedLanguage, setSelectedLanguage] = useState('en-US');
 
@@ -25,27 +29,34 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   const getTitle = () => {
     switch (view) {
       case 'language': return 'Language';
-      default: return undefined;
+      case 'preferences': return 'Preferences';
+      default: return 'Settings';
     }
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/20 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
           <motion.div 
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="w-full max-w-sm bg-bg rounded-2xl shadow-xl overflow-hidden border border-slate-200/60 transition-colors"
+            className="w-full max-w-sm bg-bg-primary rounded-2xl shadow-xl overflow-hidden relative border border-border-default transition-colors"
+            onClick={(e) => e.stopPropagation()}
           >
+            {/* Header Area following ConfirmDialog style */}
             <div className="p-6">
-              <SettingsHeader 
-                onClose={handleClose} 
-                onBack={view !== 'main' ? () => setView('main') : undefined}
-                title={getTitle()}
-              />
-              
+              <div className="flex justify-between items-center mb-6">
+                 <h2 className="text-xl font-bold text-text-primary">{getTitle()}</h2>
+                 <button 
+                  onClick={handleClose}
+                  className="p-1 text-text-tertiary hover:text-text-primary hover:bg-bg-secondary rounded-full transition-all"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+
               <AnimatePresence mode="wait">
                 {view === 'main' && (
                   <motion.div
@@ -57,6 +68,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   >
                     <SettingsList 
                       onLanguageClick={() => setView('language')} 
+                      onPreferencesClick={() => setView('preferences')}
                     />
                   </motion.div>
                 )}
@@ -72,6 +84,36 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                       selectedCode={selectedLanguage}
                       onSelect={(code) => setSelectedLanguage(code)}
                     />
+                    <div className="mt-6 flex justify-end">
+                       <button 
+                        onClick={() => setView('main')}
+                        className="px-4 py-2 text-sm font-medium bg-bg-secondary text-text-secondary hover:text-text-primary rounded-lg transition-colors border border-border-default"
+                       >
+                         Back
+                       </button>
+                    </div>
+                  </motion.div>
+                )}
+                {view === 'preferences' && (
+                  <motion.div
+                    key="preferences"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 20 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Preferences 
+                      preferences={preferences}
+                      onUpdate={updatePreferences}
+                    />
+                    <div className="mt-6 flex justify-end">
+                       <button 
+                        onClick={() => setView('main')}
+                        className="px-4 py-2 text-sm font-medium bg-bg-secondary text-text-secondary hover:text-text-primary rounded-lg transition-colors border border-border-default"
+                       >
+                         Back
+                       </button>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

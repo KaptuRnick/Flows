@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../store';
 import { PlayCircle, Clock, BarChart3 } from 'lucide-react';
 import { cn, s } from '../lib/utils';
@@ -6,16 +6,30 @@ import { motion } from 'framer-motion';
 import { TodosActive } from './todos/TodosActive';
 import { TodosHistory } from './todos/TodosHistory';
 import { TodosStats } from './todos/TodosStats';
+import { DefaultTodoView } from '../types';
 
 interface TodosViewProps {
   onOpenTodo: (todoId: string) => void;
+  defaultTodoView: DefaultTodoView; // New prop for default view
 }
 
 type TabType = 'active' | 'history' | 'stats';
 
-export const TodosView: React.FC<TodosViewProps> = ({ onOpenTodo }) => {
+const todoViewMapping: Record<DefaultTodoView, number> = {
+  active: 0,
+  history: 1,
+  stats: 2,
+};
+
+export const TodosView: React.FC<TodosViewProps> = ({ onOpenTodo, defaultTodoView }) => {
   const { setActiveSubTabIndex } = useApp();
-  const [activeTab, setActiveTab] = useState<TabType>('active');
+  const [activeTab, setActiveTab] = useState<TabType>(defaultTodoView);
+
+  // Initialize activeTab and subTabIndex from props on mount or when defaultTodoView changes
+  useEffect(() => {
+    setActiveTab(defaultTodoView);
+    setActiveSubTabIndex(todoViewMapping[defaultTodoView]);
+  }, [defaultTodoView, setActiveSubTabIndex]);
 
   const handleTabChange = (tab: TabType, index: number) => {
     setActiveTab(tab);
@@ -94,4 +108,3 @@ export const TodosView: React.FC<TodosViewProps> = ({ onOpenTodo }) => {
     </div>
   );
 };
-

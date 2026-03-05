@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AppProvider } from './store';
 import { useApp } from './store';
 import { FlowsView } from './components/FlowsView';
@@ -17,6 +17,7 @@ import { motion } from 'framer-motion';
 import { SelectionBar } from './components/atoms/SelectionBar';
 
 import { ShareModal } from './components/share/ShareModal';
+import { DefaultFlowView, DefaultTodoView } from './types';
 
 type ViewState = 
   | { type: 'flows' }
@@ -24,11 +25,37 @@ type ViewState =
   | { type: 'todos' }
   | { type: 'runner', todoId: string };
 
+// Mappings from preference strings to sub-tab indices
+const flowViewMapping: Record<DefaultFlowView, number> = {
+  personal: 0,
+  community: 1,
+  manuals: 2,
+};
+
+const todoViewMapping: Record<DefaultTodoView, number> = {
+  active: 0,
+  history: 1,
+  stats: 2,
+};
+
 function Main() {
-  const { flows, startTodo, activeSubTabIndex } = useApp();
+  const { flows, startTodo, activeSubTabIndex, setActiveSubTabIndex, preferences } = useApp();
   const [view, setView] = useState<ViewState>({ type: 'flows' });
   const [isCreatingFlow, setIsCreatingFlow] = useState(false);
   const [isSelectingFlow, setIsSelectingFlow] = useState(false);
+
+  // Effect to manage global user-select based on dragging state from edytor context
+  // Note: This needs to be handled carefully because FlowEditorContext is only available inside FlowEditor
+  // For now, we'll implement a simpler solution inside the FlowEditor itself or via a global event listener
+
+  // Effect to update activeSubTabIndex when main view changes based on preferences
+  useEffect(() => {
+    if (view.type === 'flows') {
+      setActiveSubTabIndex(flowViewMapping[preferences.defaultFlowView]);
+    } else if (view.type === 'todos') {
+      setActiveSubTabIndex(todoViewMapping[preferences.defaultTodoView]);
+    }
+  }, [view.type, preferences.defaultFlowView, preferences.defaultTodoView, setActiveSubTabIndex]);
 
   const handleStartTodo = (flowId: string) => {
     const todoId = startTodo(flowId);
@@ -48,7 +75,8 @@ function Main() {
             onCancelCreate={() => setIsCreatingFlow(false)}
             onStartTodo={(id) => {
                setView({ type: 'runner', todoId: id });
-            }} 
+            }}
+            defaultFlowView={preferences.defaultFlowView}
           />
         );
       case 'editor':
@@ -57,6 +85,7 @@ function Main() {
         return (
           <TodosView 
             onOpenTodo={(id) => setView({ type: 'runner', todoId: id })}
+            defaultTodoView={preferences.defaultTodoView}
           />
         );
       case 'runner':
@@ -139,7 +168,7 @@ function Main() {
                     setIsSelectingFlow(true);
                 }
               }}
-              className="bg-status-success-text text-text-inverse p-4 rounded-full shadow-2xl hover:opacity-90 transition-all active:scale-95 border-4 border-bg-primary transition-colors duration-300"
+              className="bg-status-success-text text-text-inverse p-4 rounded-full shadow-2xl transition-all active:scale-95 border-4 border-bg-primary transition-colors duration-300"
             >
               <Plus size={32} />
             </button>

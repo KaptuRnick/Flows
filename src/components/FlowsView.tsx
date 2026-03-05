@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FlowsPersonal } from './flows/FlowsPersonal';
 import { FlowsCommunity } from './flows/FlowsCommunity';
 import { FlowsManuals } from './flows/FlowsManuals';
@@ -7,20 +7,34 @@ import { cn, s } from '../lib/utils';
 import { User, Users, BookOpen } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useApp } from '../store';
+import { DefaultFlowView } from '../types';
 
 interface FlowsViewProps {
   onEditFlow: (flowId: string) => void;
   onStartTodo: (todoId: string) => void;
   isCreating: boolean;
   onCancelCreate: () => void;
+  defaultFlowView: DefaultFlowView; // New prop for default view
 }
 
 type TabType = 'personal' | 'community' | 'manuals';
 
+const flowViewMapping: Record<DefaultFlowView, number> = {
+  personal: 0,
+  community: 1,
+  manuals: 2,
+};
+
 export const FlowsView: React.FC<FlowsViewProps> = (props) => {
   const { setActiveSubTabIndex } = useApp();
-  const [activeTab, setActiveTab] = useState<TabType>('personal');
+  const [activeTab, setActiveTab] = useState<TabType>(props.defaultFlowView);
   const [isCommunitySubView, setIsCommunitySubView] = useState(false);
+
+  // Initialize activeTab and subTabIndex from props on mount or when defaultFlowView changes
+  useEffect(() => {
+    setActiveTab(props.defaultFlowView);
+    setActiveSubTabIndex(flowViewMapping[props.defaultFlowView]);
+  }, [props.defaultFlowView, setActiveSubTabIndex]);
 
   const handleTabChange = (tab: TabType, index: number) => {
     setActiveTab(tab);
@@ -52,7 +66,7 @@ export const FlowsView: React.FC<FlowsViewProps> = (props) => {
           ? "overflow-y-auto p-4 pb-40" 
           : "p-[6vw] pb-[calc(6vw+76px)] overflow-hidden justify-center items-center"
       )}>
-        <div className={cn("w-full", isScrollable && "mt-2")}>
+        <div className="w-full mt-2">
           {renderContent()}
         </div>
       </div>

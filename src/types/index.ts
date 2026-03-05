@@ -134,3 +134,11 @@ export interface HistoryEntry {
     customNotes?: Array<{ stepId: string, text: string }>; 
   };
 }
+
+export type DefaultFlowView = 'personal' | 'community' | 'manuals';
+export type DefaultTodoView = 'active' | 'history' | 'stats';
+
+export interface UserPreferences {
+  defaultFlowView: DefaultFlowView;
+  defaultTodoView: DefaultTodoView;
+}

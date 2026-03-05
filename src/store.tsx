@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Flow, Todo, Step, Point, TodoStepState } from './types';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { Flow, Todo, Step, Point, TodoStepState, UserPreferences, DefaultFlowView, DefaultTodoView } from './types';
 import { v4 as uuidv4 } from 'uuid';
 import { FlowRepository, TodoRepository, HistoryEntry } from './services/storage';
 import { getDefaultFlows } from './services/flowLoader';
@@ -28,9 +28,16 @@ interface AppContextType {
   closeShareModal: () => void;
   activeSubTabIndex: number;
   setActiveSubTabIndex: (index: number) => void;
+  preferences: UserPreferences;
+  updatePreferences: (newPreferences: UserPreferences) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
+
+const DEFAULT_PREFERENCES: UserPreferences = {
+  defaultFlowView: 'personal',
+  defaultTodoView: 'active',
+};
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [flows, setFlows] = useState<Flow[]>([]);
@@ -42,8 +49,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     type: null,
     id: null
   });
+  const [preferences, setPreferences] = useState<UserPreferences>(DEFAULT_PREFERENCES);
 
-  // Initial Load
+  // Load data and preferences on initial mount
   useEffect(() => {
     const loadData = async () => {
       let loadedFlows = await FlowRepository.getAllFlows();
@@ -62,8 +70,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setFlows(loadedFlows);
       setTodos(loadedTodos);
       setHistory(loadedHistory);
+
+      // Load preferences
+      try {
+        const storedPreferences = localStorage.getItem('userPreferences');
+        if (storedPreferences) {
+          setPreferences(JSON.parse(storedPreferences));
+        }
+      } catch (error) {
+        console.error("Failed to load preferences from localStorage", error);
+      }
     };
     loadData();
+  }, []);
+
+  const updatePreferences = useCallback((newPreferences: UserPreferences) => {
+    setPreferences(newPreferences);
+    try {
+      localStorage.setItem('userPreferences', JSON.stringify(newPreferences));
+    } catch (error) {
+      console.error("Failed to save preferences to localStorage", error);
+    }
   }, []);
 
   const exportFlow = (flow: Flow) => {
@@ -266,12 +293,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   return (
-    <AppContext.Provider value={{ 
-      flows, todos, history, 
-      addFlow, importFlow, updateFlow, deleteFlow, 
+    <AppContext.Provider value={{
+      flows, todos, history,
+      addFlow, importFlow, updateFlow, deleteFlow,
       startTodo, updateTodo, deleteTodo, archiveTodo, clearHistory, exportFlow,
       shareModal, openShareModal, closeShareModal,
-      activeSubTabIndex, setActiveSubTabIndex
+      activeSubTabIndex, setActiveSubTabIndex,
+      preferences, updatePreferences
     }}>
       {children}
     </AppContext.Provider>

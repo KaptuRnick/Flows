@@ -25,6 +25,7 @@ export interface FlowEditorContextType {
   mousePos: { x: number; y: number } | null;
   pendingConnectionSource: string | null;
   isDirty: boolean;
+  isGlobalDragging: boolean; // New state for global drag status
   
   // Actions
   setFocusedStepId: (id: string | null) => void;
@@ -36,6 +37,7 @@ export interface FlowEditorContextType {
   setMousePos: (pos: { x: number; y: number } | null) => void;
   setPendingConnectionSource: (id: string | null) => void;
   setIsDirty: (isDirty: boolean) => void;
+  setIsGlobalDragging: (isDragging: boolean) => void; // Setter for global drag status
   
   // Business Logic Actions
   updateFlow: (flow: Flow) => void;

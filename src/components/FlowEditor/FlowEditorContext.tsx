@@ -35,6 +35,7 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
   const [mousePos, setMousePos] = useState<{ x: number, y: number } | null>(null);
   const [pendingConnectionSource, setPendingConnectionSource] = useState<string | null>(null);
   const [isDirty, setIsDirty] = useState(false);
+  const [isGlobalDragging, setIsGlobalDragging] = useState(false);
   
   const virtualBeginId = 'virtual-begin';
   const virtualEndId = 'virtual-end';
@@ -287,6 +288,8 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
     if (type === 'input' || type === 'output') return;
 
     setDragSource({ stepId, type });
+    setIsGlobalDragging(true); // Enable global dragging state
+    
     const clientX = 'touches' in e ? e.touches[0].clientX : (e as React.MouseEvent).clientX;
     const clientY = 'touches' in e ? e.touches[0].clientY : (e as React.MouseEvent).clientY;
     lastPointerPos.current = { x: clientX, y: clientY };
@@ -362,6 +365,8 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
 
   const handleDragEnd = useCallback(() => {
     stopAutoScroll();
+    setIsGlobalDragging(false); // Disable global dragging state
+    
     if (dragSource?.type === 'step' && dropIndex !== null) {
         let adjustedDropIndex = Math.max(1, dropIndex);
         adjustedDropIndex = Math.min(displaySteps.length - 1, adjustedDropIndex);
@@ -436,7 +441,9 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
     flow: flow ? { ...flow, name: flowName, steps } : flow!, 
     steps, displaySteps, reachableSteps,
     focusedStepId, focusedPointId, focusTrigger, dragSource, dragTarget, dropIndex, mousePos, pendingConnectionSource, isDirty,
+    isGlobalDragging, // Expose global dragging state
     setFocusedStepId, setFocusedPointId, setFocusTrigger, setDragSource, setDragTarget, setDropIndex, setMousePos, setPendingConnectionSource, setIsDirty,
+    setIsGlobalDragging, // Expose setter
     updateFlow, saveSteps, addStep, updateStep, deleteStep, addPoint, updatePoint, deletePoint, deleteFlow: appDeleteFlow,
     handleDragStart, handleDragMove, handleDragEnd, handleAltOutClick, handleStepClick,
     containerRef, stepRefs, topInHandleRefs, bottomOutHandleRefs, rightOutHandleRefs, forceUpdate,

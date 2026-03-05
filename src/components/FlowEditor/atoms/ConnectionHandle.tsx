@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { ArrowRight, ArrowDown, ThumbsUp, ThumbsDown, CheckCircle, HelpCircle } from 'lucide-react';
 import { cn } from '../../../lib/utils';
 import { useFlowEditor } from '../FlowEditorContext';
@@ -6,6 +6,15 @@ import { DragSourceType } from '../types';
 import { ActionIcon } from './ActionIcon';
 import { Step } from '../../../types';
 import { s } from '../../../lib/styleRegistry';
+
+// Updated colors to be more sophisticated and less "neon"
+const COLORS = {
+  GREEN: '#166534', // emerald-800
+  RED: '#991b1b',   // red-800
+  BLUE: '#1e40af',  // blue-800
+  GRAY: '#64748b',  // slate-500
+  ORANGE: '#9a3412' // orange-900
+};
 
 interface ConnectionHandleProps {
   step: Step;
@@ -32,37 +41,50 @@ export const ConnectionHandle: React.FC<ConnectionHandleProps> = ({ step, type, 
   const isOutput = type === 'output';
   const isInput = type === 'input';
   const isPending = pendingConnectionSource === stepId;
-  const isVirtual = step.id === virtualBeginId || step.id === virtualEndId;
+  const isVirtualBeginOut = isOutput && step.id === virtualBeginId;
+  const isVirtualEndIn = isInput && step.id === virtualEndId;
+
+  // New condition: default OUT node of a TASK step that has an alternative connection
+  // This node is visually "disabled" but should be clickable to restore default.
+  const canRestoreDefaultConnection = isOutput && (step.type === 'task' || step.type === 'begin') && !!step.alternativeTargetId;
 
   const getIconData = () => {
+    if (isVirtualBeginOut || isVirtualEndIn) {
+      return { icon: ArrowDown, color: 'white' }; // White arrow for BEGIN OUT and END IN
+    }
+    
     if (isInput) {
-      if (isVirtual) return { icon: undefined, color: undefined };
       return step.type === 'ask' 
-        ? { icon: HelpCircle, color: '#9a3412' } // orange-900
-        : { icon: CheckCircle, color: '#1e3a8a' }; // blue-900 (for TASK)
+        ? { icon: HelpCircle, color: COLORS.ORANGE } 
+        : { icon: CheckCircle, color: COLORS.BLUE };
     }
-    if (step.type === 'task' || step.type === 'begin') {
-      return { icon: isOutput ? ArrowDown : ArrowRight, color: undefined };
+    
+    if (isOutput) {
+      if (step.type === 'ask') { // Handle default OUT for ASK steps
+        return step.areAnswersSwapped 
+          ? { icon: ThumbsDown, color: COLORS.RED } 
+          : { icon: ThumbsUp, color: COLORS.GREEN };
+      } else { // Default arrow for tasks, now gray
+        return { icon: ArrowDown, color: COLORS.GRAY };
+      }
     }
-    if (step.type === 'ask') {
-      if (isOutput) {
+    
+    if (isAltOut) {
+      if (step.type === 'ask') {
         return step.areAnswersSwapped 
-          ? { icon: ThumbsDown, color: '#ef4444' } 
-          : { icon: ThumbsUp, color: '#22c55e' };
+          ? { icon: ThumbsUp, color: COLORS.GREEN } 
+          : { icon: ThumbsDown, color: COLORS.RED };
       }
-      if (isAltOut) {
-        return step.areAnswersSwapped 
-          ? { icon: ThumbsUp, color: '#22c55e' } 
-          : { icon: ThumbsDown, color: '#ef4444' };
-      }
+      // For task alt-out, if it ever happens
+      return { icon: ArrowRight, color: undefined };
     }
     return { icon: ArrowRight, color: undefined };
   };
 
   const { icon: Icon, color: iconColor } = getIconData();
 
-  const handleTypeToggle = (e: React.MouseEvent) => {
-    if (!isInput || isVirtual) return;
+  const handleTypeToggle = useCallback((e: React.MouseEvent) => { // Added useCallback
+    if (!isInput || isVirtualEndIn || isVirtualBeginOut) return; // Prevent toggling virtual nodes
     e.stopPropagation();
     const newType = step.type === 'ask' ? 'task' : 'ask';
     let newTitle = step.title.trim();
@@ -72,7 +94,20 @@ export const ConnectionHandle: React.FC<ConnectionHandleProps> = ({ step, type, 
       newTitle = newTitle.replace(/\?+$/, '');
     }
     updateStep(step.id, { type: newType, title: newTitle });
-  };
+  }, [isInput, isVirtualEndIn, isVirtualBeginOut, step.type, step.id, step.title, updateStep]);
+
+
+  const handleClick = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation(); // Stop propagation for all clicks on handles
+    if (isAltOut) {
+      handleAltOutClick(stepId, e);
+    } else if (isInput && !isVirtualEndIn) { 
+      handleTypeToggle(e);
+    } else if (canRestoreDefaultConnection) {
+      updateStep(step.id, { alternativeTargetId: null });
+    }
+  }, [isAltOut, handleAltOutClick, stepId, isInput, isVirtualEndIn, handleTypeToggle, canRestoreDefaultConnection, step.id, updateStep]);
+
 
   return (
     <div 
@@ -80,21 +115,30 @@ export const ConnectionHandle: React.FC<ConnectionHandleProps> = ({ step, type, 
       data-step-id={stepId}
       data-handle-type={type}
       className={cn(
-        "z-20 transition-all",
-        (isInput && isVirtual) && "absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-3 bg-slate-900 rounded-full cursor-crosshair hover:bg-blue-500 transition-colors",
-        (isOutput || isAltOut || (isInput && !isVirtual)) && cn("absolute rounded-full cursor-grab active:cursor-grabbing flex items-center justify-center touch-none", s("editor:node-handle")),
-        isInput && !isVirtual && "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 cursor-pointer",
-        isOutput && "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8",
+        "absolute rounded-full cursor-grab active:cursor-grabbing flex items-center justify-center touch-none transition-all",
+        // Base style for all handles
+        s("editor:node-handle"),
+        
+        // Overrides for virtual BEGIN OUT and END IN to make them black circles with white arrows
+        (isVirtualBeginOut || isVirtualEndIn) && "bg-slate-900 border-transparent text-white",
+
+        // Position and size classes
+        (isInput && !isVirtualEndIn) && "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 cursor-pointer", // Regular input
+        isVirtualEndIn && "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 cursor-pointer", // Virtual END input
+        isVirtualBeginOut && "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8", // Virtual BEGIN output
+        (isOutput && !isVirtualBeginOut) && "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8", // Regular output
         isAltOut && "top-1/2 -right-4 -translate-y-1/2 w-8 h-8",
+        
+        // Ensure that a task's default OUT with alt connection is also a pointer
+        canRestoreDefaultConnection && "cursor-pointer", // Add pointer cursor
+
+        // Specific styles for pending connections
         isAltOut && (isPending ? "ring-4 ring-blue-200 animate-pulse border-blue-400 text-blue-500" : ""),
         className
       )}
       onMouseDown={(e) => handleDragStart(stepId, type, e)}
       onTouchStart={(e) => handleDragStart(stepId, type, e)}
-      onClick={(e) => {
-        if (isAltOut) handleAltOutClick(stepId, e);
-        if (isInput && !isVirtual) handleTypeToggle(e);
-      }}
+      onClick={handleClick} // Use the combined handleClick
     >
       {Icon && <ActionIcon icon={Icon} size={16} color={iconColor} />}
     </div>
