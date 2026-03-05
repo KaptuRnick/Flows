@@ -1,245 +1,35 @@
 {
   "changes": [
     {
-      "prompt": "chciałbym, żeby nazwa kroku była w osobnym kontenerze niż lista punktów, oraz w osobnym kontenerze był też przycisk \"dalej\"",
-      "recursive_breakdown": [
-        "screen:step_view",
-        "container:step_header",
-        "container:step_content",
-        "container:step_footer"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:step_view", "container:step_header", "container:step_content", "container:step_footer"],
-        "PROTECTED": ["domain:execution"]
-      },
-      "executed_changes": [
-        "Refactored TodoRunner.tsx to split the single card into three separate containers."
-      ]
-    },
-    {
-      "prompt": "przycisk \"krok wstecz\" ma być na maksa w górnym lewym rogu. Analogicznie przycisk \"refresh\" ma być na maksa w górnym prawym rogu. A przycisk \"następny krok\" ma być niższy.",
-      "recursive_breakdown": [
-        "container:step_header",
-        "atom:button_back",
-        "atom:button_refresh",
-        "atom:title",
-        "container:step_footer",
-        "atom:button_next"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["container:step_header", "container:step_footer"],
-        "PROTECTED": ["container:step_content"]
-      },
-      "executed_changes": [
-        "Updated header layout to use absolute positioning for back and refresh buttons.",
-        "Centered the step title.",
-        "Reduced height of next/decision buttons in the footer."
-      ]
-    },
-    {
-      "prompt": "zmniejsz dwukrotnie czcionkę w jakiej jest wyświetlana nazwa kroku w runnerze, dwukrotnie też zmniejsz odległości między punktami oraz dwukrotnie zmniejsz marginesy boczne i góne oddzielające obiekty od krawędzi ekranu",
-      "recursive_breakdown": [
-        "screen:step_view",
-        "container:step_header",
-        "atom:title",
-        "container:step_content",
-        "atom:point_list"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:step_view", "container:step_header", "container:step_content"],
-        "PROTECTED": ["container:step_footer"]
-      },
-      "executed_changes": [
-        "Reduced main container padding from p-6 to p-3 and gap from gap-4 to gap-2.",
-        "Reduced header padding from p-6 to p-3.",
-        "Reduced title font size from text-2xl to text-lg.",
-        "Reduced points spacing from space-y-1.5 to space-y-1.",
-        "Reduced point padding and icon sizes."
-      ]
-    },
-    {
-      "prompt": "Ta przestrzeń, którą zaznaczyłem i która jest przeznaczona na wyświetlanie nazwy kroku ma mieć kilka istotnych cech: 1) ma dostosowywac wysokość do ilości linijek tekstu 2) tekst ma się zawijać, żeby się mieścił 3) tekst ma być wyśrodkowany w pionie i poziomie 4) ma być osobnym kontenerem niż ten trzymający przyciski cofnięcia i odświeżenia.",
-      "recursive_breakdown": [
-        "screen:step_view",
-        "container:navigation",
-        "container:step_title"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:step_view", "container:navigation", "container:step_title"],
-        "PROTECTED": ["container:step_content", "container:step_footer"]
-      },
-      "executed_changes": [
-        "Split header into navigation and title containers.",
-        "Configured title container to auto-adjust height and center text.",
-        "Moved back/refresh buttons to the navigation container."
-      ]
-    },
-    {
-      "prompt": "poprawka - kontener z nazwą ma być pomiędzy kontenerami z przyciskiem previous i refresh. To znaczy że to mają być 3 kontenery w jednej linii. Najpierw po lewej kontener previous, potem na środku NAJWIĘKSZY tekst, potem po prawej kontener refresh. W każdym zawartość wyśrodkowana w pionie.",
-      "recursive_breakdown": [
-        "screen:step_view",
-        "container:nav_back",
-        "container:step_title",
-        "container:nav_refresh"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:step_view", "container:nav_back", "container:step_title", "container:nav_refresh"],
-        "PROTECTED": ["container:step_content", "container:step_footer"]
-      },
-      "executed_changes": [
-        "Refactored header into a single flex row with 3 containers.",
-        "Left container: Back button (fixed width).",
-        "Center container: Title (flex-1, centered).",
-        "Right container: Refresh button (fixed width)."
-      ]
-    },
-    {
-      "prompt": "korygujemy logikę odznaczania: zmiana stanu kroku od razu zmienia stan wszystkich jego punktów...",
-      "recursive_breakdown": [
-        "screen:step_view",
-        "screen:list_view",
-        "container:step_content",
-        "container:step_footer",
-        "container:nav_back"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:step_view", "screen:list_view", "container:step_content", "container:step_footer", "container:nav_back"],
-        "PROTECTED": []
-      },
-      "executed_changes": [
-        "Updated handlePointToggle: unchecking a point marks step as incomplete.",
-        "Updated completeStep: marks all points as completed.",
-        "Updated handleBack: marks previous step and all its points as incomplete.",
-        "Updated toggleStepCompletionInList: toggling step syncs all points (all done or all undone)."
-      ]
-    },
-    {
-      "prompt": "W momencie dodania kroku ekran powinien się przesuwać tak, zeby nowy krok byl w zasięgu wzroku uzytkownika. Najlepiej jesli nowy krok bedzie na gorze widoku",
-      "recursive_breakdown": [
-        "screen:flow_editor",
-        "atom:scroll_logic"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:flow_editor"],
-        "PROTECTED": []
-      },
-      "executed_changes": [
-        "Updated addStep to scroll the newly created step to the top of the view."
-      ]
-    },
-    {
-      "prompt": "Teraz przy dodawaniu kroku przesuwa ekran do gory calego flow a powinno przesuwac tak, zeby aktualnie definiowany nowy krok byl na gorze ekranu.",
-      "recursive_breakdown": [
-        "screen:flow_editor",
-        "atom:scroll_logic"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:flow_editor"],
-        "PROTECTED": []
-      },
-      "executed_changes": [
-        "Improved scroll logic in addStep to correctly position the new step at the top of the container using getBoundingClientRect relative to the container."
-      ]
-    },
-    {
-      "prompt": "Aplikacja miała identyfikować osierocone kroki oraz ich pozbawionych innych poprzednikow potomkow. W tej chwili tego nie robi. Kroki ze screena są osierocone a nie jest to zakomunikowane w edytorze (chociaz na liscie glows widac komunikat)",
-      "recursive_breakdown": [
-        "screen:flow_editor",
-        "atom:orphan_indicator"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:flow_editor"],
-        "PROTECTED": []
-      },
-      "executed_changes": [
-        "Added a prominent 'Orphaned Step' badge and red border to unreachable steps in the FlowEditor to clearly communicate their status."
-      ]
-    },
-    {
-      "prompt": "Nie dziala poprawnie przesuwanie linii alternatywnej zaleznosci. Juz kiedys rozwiazywalismy ten problem. Okno podaza za moim palcem jakby. Chcial przesuwać widok, a nie jakbym cos mial w drag and drop i przez to nawigowanie jest utrudnione. Widok ma sie ppruszac za lapcem tak jakbym nim pokqazywal dokad chce jechac..",
-      "recursive_breakdown": [
-        "screen:flow_editor",
-        "atom:auto_scroll_logic"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:flow_editor"],
-        "PROTECTED": []
-      },
-      "executed_changes": [
-        "Fixed connection line 'sliding' away from finger during auto-scroll by updating mouse position in the scroll loop.",
-        "Increased auto-scroll sensitivity and implemented a smoother exponential speed curve.",
-        "Added touch-none to connection handles to prevent browser scroll interference."
-      ]
-    }
-    ,
-    {
-      "prompt": "Zrob nasz plik struktury",
-      "recursive_breakdown": [
-        "screen:flow_editor",
-        "atom:structure_documentation"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:flow_editor"],
-        "PROTECTED": []
-      },
-      "executed_changes": [
-        "Created floweditorstructure.json to document the atomic structure, logic blocks, and state management of the complex FlowEditor component."
-      ]
-    },
-    {
-      "prompt": "Zdecydowanie opvja z kontekstem i osobnymi plikami fo zarzadzania logiką. Wybieram opcje B. Ważne: najpierw stworz wszystkie nowe pliki a dopiero na samym koncu nadpisz nasz pierwotny floweditor.",
-      "recursive_breakdown": [
-        "screen:flow_editor",
-        "atom:refactoring",
-        "atom:atomic_design",
-        "atom:context_api"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:flow_editor"],
-        "PROTECTED": []
-      },
-      "executed_changes": [
-        "Refactored the massive FlowEditor.tsx into a structured Atomic Design architecture.",
-        "Implemented FlowEditorContext to manage shared state and business logic, eliminating prop drilling.",
-        "Separated UI into Atoms (ConnectionHandle, StatusBadge), Molecules (StepHeader, PointItem, LogicControls), and Organisms (EditorHeader, StepCard, SVGCanvas, StepList).",
-        "Moved complex logic (auto-scroll, drag-and-drop, reachability) into the Context Provider for better maintainability."
-      ]
-    },
-    {
-      "prompt": "Proszę o dzialanie absolutnie sztywno wedlug planu. Ta atomowosc nie ma tylko na celu porzadek. Jej glownym powodem jest zapobieganie Code driftingowi, do ktorego masz sklonnosc",
-      "recursive_breakdown": [
-        "screen:flow_editor",
-        "atom:strict_atomic_design",
-        "atom:refactoring_correction"
-      ],
-      "permission_matrix": {
-        "EDITABLE": ["screen:flow_editor"],
-        "PROTECTED": []
-      },
-      "executed_changes": [
-        "Enforced strict Atomic Design by creating missing atoms: ActionIcon (standardized icon wrapper) and Textarea (local atom wrapper).",
-        "Extracted SVGLine molecule from SVGCanvas to isolate connection rendering logic and decision icons.",
-        "Updated all molecules and organisms to use the new strict atomic components, ensuring 100% compliance with the floweditorstructure.json blueprint."
-      ]
-    },
-    {
       "prompt": "Finalizing FlowEditor Interface and Styling",
+      "executed_changes": [
+        "Implemented standardized 'heavy border' styling across all editor components.",
+        "Optimized interface for touch devices by removing hover effects and adding active/touch feedback.",
+        "Corrected dependency logic for TASK steps.",
+        "Repositioned and restyled Orphaned Step indicator."
+      ]
+    },
+    {
+      "prompt": "Complete functional FlowEditor and User Preferences",
       "recursive_breakdown": [
-        "atom:styling",
-        "atom:logic_correction",
-        "atom:touch_optimization"
+        "screen:flow_editor",
+        "domain:history",
+        "container:settings",
+        "atom:keyboard_logic"
       ],
       "permission_matrix": {
-        "EDITABLE": ["screen:flow_editor", "atom:styling", "domain:logic"],
+        "EDITABLE": ["all"],
         "PROTECTED": []
       },
       "executed_changes": [
-        "Implemented standardized 'heavy border' styling across all editor components (nodes, buttons, badges) via styleRegistry.ts.",
-        "Optimized interface for touch devices by removing hover effects and adding active/touch feedback.",
-        "Refined StepCard styling with distinct, strengthened background colors and matching typography for TASK and ASK types.",
-        "Corrected dependency logic: TASK steps now disable default connection when an alternative path is present.",
-        "Stonored SVG connection line colors for better professional look and reduced visual noise.",
-        "Repositioned and restyled Orphaned Step indicator to align with step index and improve clarity."
+        "Implemented complete Undo/Redo mechanism with smart text session handling and Ctrl+Z/Ctrl+Y support.",
+        "Added User Preferences section in Settings for default view selection (Flows/Todos).",
+        "Implemented smart keyboard navigation in Editor: Enter creates points, Backspace/Enter on empty deletes and moves focus.",
+        "Fixed cursor placement logic in Textareas (native click position vs end-of-text for new points).",
+        "Standardized BEGIN/END nodes as high-contrast circles with white arrows.",
+        "Implemented 'Restore Default Connection' action on task output nodes.",
+        "Added global selection lockout during drag-and-drop to prevent text highlight artifacts.",
+        "Integrated Account/User button directly into App Header with consistent styling."
       ]
     }
   ]
