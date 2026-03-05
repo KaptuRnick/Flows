@@ -69,14 +69,40 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
 
   // History Actions
   const saveCheckpoint = useCallback(() => {
-    setPast(prev => [...prev, JSON.parse(JSON.stringify(steps))]);
-    setFuture([]);
+    setPast(prev => {
+      // Get the last saved state
+      const lastState = prev[prev.length - 1];
+      
+      // Deep compare current steps with last saved state to prevent duplicates
+      // This solves the issue where clicking around creates phantom undo steps
+      if (lastState && JSON.stringify(lastState) === JSON.stringify(steps)) {
+        return prev;
+      }
+
+      const newPast = [...prev, JSON.parse(JSON.stringify(steps))];
+      // Limit history size to 50
+      if (newPast.length > 50) {
+        return newPast.slice(newPast.length - 50);
+      }
+      return newPast;
+    });
+    setFuture([]); // Clear redo stack on new action
   }, [steps]);
 
   const undo = useCallback(() => {
-    if (past.length === 0) return;
-    const previous = past[past.length - 1];
-    const newPast = past.slice(0, past.length - 1);
+    // Look for the last state in 'past' that is DIFFERENT from current steps
+    // This is crucial because saveCheckpoint is called onFocus, creating a state in past 
+    // that is identical to current until a change happens.
+    
+    let targetIndex = past.length - 1;
+    while (targetIndex >= 0 && JSON.stringify(past[targetIndex]) === JSON.stringify(steps)) {
+      targetIndex--;
+    }
+
+    if (targetIndex < 0) return;
+
+    const previous = past[targetIndex];
+    const newPast = past.slice(0, targetIndex);
     
     setFuture(prev => [JSON.parse(JSON.stringify(steps)), ...prev]);
     setSteps(previous);
@@ -94,6 +120,17 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
     setFuture(newFuture);
     setIsDirty(true);
   }, [future, steps]);
+
+  // Derived history status
+  const canUndo = useMemo(() => {
+    if (past.length === 0) return false;
+    // Undo is only available if there's a state in history that is DIFFERENT from current
+    return past.some(s => JSON.stringify(s) !== JSON.stringify(steps));
+  }, [past, steps]);
+
+  const canRedo = useMemo(() => {
+    return future.length > 0;
+  }, [future]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -387,8 +424,8 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
           const targetIndex = displaySteps.findIndex(s => s.id === stepId);
           const sourceStep = displaySteps[sourceIndex];
           if (sourceStep?.type === 'task' && targetIndex <= sourceIndex) alert("Tasks cannot loop backwards.");
-          else if (targetIndex === sourceIndex + 1) { saveCheckpoint(); updateStep(pendingConnectionSource, { alternativeTargetId: null }); setPendingConnectionSource(null); }
-          else { saveCheckpoint(); updateStep(pendingConnectionSource, { alternativeTargetId: stepId }); setPendingConnectionSource(null); }
+          else if (targetIndex === sourceIndex + 1) { updateStep(pendingConnectionSource, { alternativeTargetId: null }); setPendingConnectionSource(null); }
+          else { updateStep(pendingConnectionSource, { alternativeTargetId: stepId }); setPendingConnectionSource(null); }
       }
   }, [pendingConnectionSource, displaySteps, updateStep, saveCheckpoint]);
 
@@ -411,8 +448,8 @@ export const FlowEditorProvider: React.FC<FlowEditorProviderProps> = ({ flowId, 
     steps, displaySteps, reachableSteps,
     focusedStepId, focusedPointId, focusTrigger, dragSource, dragTarget, dropIndex, mousePos, pendingConnectionSource, isDirty,
     isGlobalDragging,
-    canUndo: past.length > 0,
-    canRedo: future.length > 0,
+    canUndo,
+    canRedo,
     setFocusedStepId, setFocusedPointId, setFocusTrigger, setDragSource, setDragTarget, setDropIndex, setMousePos, setPendingConnectionSource, setIsDirty,
     setIsGlobalDragging,
     undo, redo, saveCheckpoint,
