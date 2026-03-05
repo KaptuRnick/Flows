@@ -19,7 +19,7 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
   const { 
     virtualBeginId, virtualEndId, reachableSteps, focusedStepId, setFocusedStepId, 
     dragSource, dragTarget, addPoint, handleDragStart, handleStepClick, stepRefs,
-    updateStep, deleteStep
+    updateStep, deleteStep, saveCheckpoint
   } = useFlowEditor();
 
   const isOrphan = index > 0 && !reachableSteps.has(step.id);
@@ -81,6 +81,7 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
         dragTarget === step.id ? "ring-4 ring-emerald-200 scale-[1.02]" : ""
       )}
       onClick={() => { setFocusedStepId(step.id); handleStepClick(step.id); }}
+      onFocus={() => saveCheckpoint()} // Save state when user starts focused interaction
     >
       <ConnectionHandle step={step} type="input" />
       <ConnectionHandle step={step} type="output" />
@@ -107,7 +108,7 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
       {isAsk && (
         <div className="absolute top-1/2 -right-4 translate-y-4 z-10">
           <button 
-              onClick={(e) => { e.stopPropagation(); updateStep(step.id, { areAnswersSwapped: !step.areAnswersSwapped }); }}
+              onClick={(e) => { e.stopPropagation(); updateStep(step.id, { areAnswersSwapped: !step.areAnswersSwapped }, true); }}
               className={cn(
                   "w-8 h-8",
                   s("editor:action-button"),

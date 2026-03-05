@@ -1,60 +1,78 @@
-import React, { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { Textarea } from '../atoms/Textarea';
-import { ActionIcon } from '../atoms/ActionIcon';
+import React from 'react';
+import { ArrowLeft, Save, Undo, Redo } from 'lucide-react';
 import { useFlowEditor } from '../FlowEditorContext';
-import { ConfirmDialog } from '../../ConfirmDialog';
+import { cn } from '../../../lib/utils';
 
 interface EditorHeaderProps {
   onBack: () => void;
 }
 
 export const EditorHeader: React.FC<EditorHeaderProps> = ({ onBack }) => {
-  const { flow, updateFlow, isDirty, persistChanges } = useFlowEditor();
-  const [showConfirm, setShowConfirm] = useState(false);
-
-  const handleBackClick = () => {
-    if (isDirty) {
-      setShowConfirm(true);
-    } else {
-      onBack();
-    }
-  };
-
-  const handleConfirmExit = () => {
-    persistChanges();
-    onBack();
-  };
-
-  const handleDiscardExit = () => {
-    onBack();
-  };
+  const { flow, persistChanges, isDirty, undo, redo, canUndo, canRedo } = useFlowEditor();
 
   return (
-    <>
-      <div className="bg-bg border-b border-slate-200 dark:border-slate-800 p-4 flex items-center gap-4 z-20 shadow-sm transition-colors duration-300">
-        <button onClick={handleBackClick} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">
-          <ActionIcon icon={ArrowLeft} size={20} />
+    <div className="h-16 px-4 border-b border-border-default flex items-center justify-between bg-bg-primary shrink-0 z-40 relative">
+      <div className="flex items-center gap-4 flex-1">
+        <button 
+          onClick={onBack}
+          className="p-2 -ml-2 rounded-full hover:bg-bg-secondary text-text-secondary active:scale-95 transition-all"
+        >
+          <ArrowLeft size={24} />
         </button>
-        <div className="flex-1">
-          <Textarea
-            value={flow.name}
-            onChange={(e) => updateFlow({ ...flow, name: e.target.value })}
-            className="text-sm font-bold"
-          />
+        
+        <div className="flex flex-col">
+          <h1 className="font-bold text-text-primary leading-tight truncate max-w-[180px] sm:max-w-xs">
+            {flow.name}
+          </h1>
+          {isDirty && (
+            <span className="text-[10px] text-amber-600 font-bold uppercase tracking-wider animate-pulse">
+              Unsaved Changes
+            </span>
+          )}
         </div>
       </div>
 
-      <ConfirmDialog
-        isOpen={showConfirm}
-        title="Save changes?"
-        message="You have made changes to this flow. Would you like to save them before leaving?"
-        confirmText="Save and exit"
-        cancelText="Discard changes"
-        onConfirm={handleConfirmExit}
-        onCancel={handleDiscardExit}
-        onClose={() => setShowConfirm(false)}
-      />
-    </>
+      <div className="flex items-center gap-2">
+        {/* Undo/Redo Group moved to the right */}
+        <div className="flex items-center gap-1 bg-bg-tertiary p-1 rounded-xl border border-border-default">
+           <button 
+            onClick={undo}
+            disabled={!canUndo}
+            className={cn(
+                "p-1.5 rounded-lg transition-all active:scale-90",
+                canUndo ? "text-text-primary hover:bg-bg-primary" : "text-text-tertiary opacity-30 cursor-not-allowed"
+            )}
+            title="Undo (Ctrl+Z)"
+           >
+             <Undo size={18} />
+           </button>
+           <button 
+            onClick={redo}
+            disabled={!canRedo}
+            className={cn(
+                "p-1.5 rounded-lg transition-all active:scale-90",
+                canRedo ? "text-text-primary hover:bg-bg-primary" : "text-text-tertiary opacity-30 cursor-not-allowed"
+            )}
+            title="Redo (Ctrl+Y)"
+           >
+             <Redo size={18} />
+           </button>
+        </div>
+
+        <button 
+          onClick={persistChanges}
+          disabled={!isDirty}
+          className={cn(
+            "flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all active:scale-95 shadow-sm",
+            isDirty 
+              ? "bg-violet-600 text-white shadow-violet-200" 
+              : "bg-bg-tertiary text-text-tertiary cursor-not-allowed"
+          )}
+        >
+          <Save size={18} />
+          <span>Save</span>
+        </button>
+      </div>
+    </div>
   );
 };

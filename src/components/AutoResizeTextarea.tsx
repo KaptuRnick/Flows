@@ -6,6 +6,8 @@ interface AutoResizeTextareaProps {
   onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   onKeyDown?: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
   onBlur?: (e: React.FocusEvent<HTMLTextAreaElement>) => void;
+  onClick?: (e: React.MouseEvent<HTMLTextAreaElement>) => void;
+  onFocus?: (e: React.FocusEvent<HTMLTextAreaElement>) => void;
   autoFocus?: boolean;
   focusTrigger?: number;
   placeholder?: string;
@@ -13,27 +15,19 @@ interface AutoResizeTextareaProps {
   isQuestion?: boolean;
 }
 
-export const AutoResizeTextarea: React.FC<AutoResizeTextareaProps> = ({ 
-  value, onChange, onKeyDown, onBlur, autoFocus, focusTrigger, placeholder, className, isQuestion 
+export const AutoResizeTextarea: React.FC<AutoResizeTextareaProps> = ({
+  value, onChange, onKeyDown, onBlur, onClick, onFocus, autoFocus, focusTrigger, placeholder, className, isQuestion 
 }) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const enforceQuestionMark = () => {
-    if (isQuestion && textareaRef.current) {
-      const val = textareaRef.current.value;
-      if (!val.endsWith('?')) {
-        // This shouldn't happen if onChange is handled, but as a fallback
-      }
-      
-      // Enforce cursor position
-      const length = val.length;
-      if (textareaRef.current.selectionStart > length - 1) {
-        const pos = Math.max(0, length - 1);
-        textareaRef.current.setSelectionRange(pos, pos);
-      }
+  const setCursorAtEnd = () => {
+    if (textareaRef.current) {
+      const length = textareaRef.current.value.length;
+      textareaRef.current.setSelectionRange(length, length);
     }
   };
 
+  // Auto-resize logic
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
@@ -41,17 +35,19 @@ export const AutoResizeTextarea: React.FC<AutoResizeTextareaProps> = ({
     }
   }, [value]);
 
+  // Auto-focus and set cursor at end logic
   useEffect(() => {
     if (autoFocus && textareaRef.current) {
       textareaRef.current.focus();
-      
-      const val = textareaRef.current.value;
-      const length = val.length;
-      const pos = isQuestion && val.endsWith('?') ? Math.max(0, length - 1) : length;
-      textareaRef.current.setSelectionRange(pos, pos);
+      // Only set cursor to end if it's a new, empty field being auto-focused.
+      // Otherwise, rely on browser's default click behavior for cursor placement.
+      if (value.length === 0) { 
+        setCursorAtEnd();
+      }
     }
-  }, [autoFocus, focusTrigger, isQuestion]);
+  }, [autoFocus, focusTrigger, value]); // Add value to dependencies
 
+  
   return (
     <textarea
       ref={textareaRef}
@@ -59,24 +55,11 @@ export const AutoResizeTextarea: React.FC<AutoResizeTextareaProps> = ({
       onChange={onChange}
       onKeyDown={onKeyDown}
       onBlur={onBlur}
-      onSelect={handleSelectionChange}
-      onClick={handleSelectionChange}
-      onKeyUp={handleSelectionChange}
+      onClick={onClick} // Pass onClick directly
+      onFocus={onFocus} // Pass onFocus directly
       placeholder={placeholder}
       className={cn("resize-none overflow-hidden bg-transparent outline-none break-words whitespace-pre-wrap", className)}
       rows={1}
     />
   );
-
-  function handleSelectionChange() {
-    if (isQuestion && textareaRef.current) {
-      const val = textareaRef.current.value;
-      const length = val.length;
-      // If cursor is after the last character (which should be '?')
-      if (textareaRef.current.selectionStart > length - 1 && length > 0) {
-        const pos = length - 1;
-        textareaRef.current.setSelectionRange(pos, pos);
-      }
-    }
-  }
 };

@@ -25,7 +25,11 @@ export interface FlowEditorContextType {
   mousePos: { x: number; y: number } | null;
   pendingConnectionSource: string | null;
   isDirty: boolean;
-  isGlobalDragging: boolean; // New state for global drag status
+  isGlobalDragging: boolean;
+  
+  // History State
+  canUndo: boolean;
+  canRedo: boolean;
   
   // Actions
   setFocusedStepId: (id: string | null) => void;
@@ -37,13 +41,18 @@ export interface FlowEditorContextType {
   setMousePos: (pos: { x: number; y: number } | null) => void;
   setPendingConnectionSource: (id: string | null) => void;
   setIsDirty: (isDirty: boolean) => void;
-  setIsGlobalDragging: (isDragging: boolean) => void; // Setter for global drag status
+  setIsGlobalDragging: (isDragging: boolean) => void;
+  
+  // History Actions
+  undo: () => void;
+  redo: () => void;
+  saveCheckpoint: () => void;
   
   // Business Logic Actions
   updateFlow: (flow: Flow) => void;
   saveSteps: (newSteps: Step[]) => void;
   addStep: (type: 'task' | 'ask', index?: number) => void;
-  updateStep: (id: string, updates: Partial<Step>) => void;
+  updateStep: (id: string, updates: Partial<Step>, saveHistory?: boolean) => void;
   deleteStep: (id: string) => void;
   addPoint: (stepId: string, index?: number) => void;
   updatePoint: (stepId: string, pointId: string, text: string) => void;
