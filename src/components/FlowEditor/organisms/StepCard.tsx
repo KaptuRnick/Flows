@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, GripVertical, Trash2, ArrowLeftRight, CheckCircle, HelpCircle } from 'lucide-react';
+import { Plus, GripVertical, Trash2, ArrowLeftRight, CheckCircle, HelpCircle, Info } from 'lucide-react';
 import { cn } from '../../../lib/utils';
 import { useFlowEditor } from '../FlowEditorContext';
 import { Step } from '../../../types';
@@ -62,8 +62,10 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
   }
 
   const isAsk = step.type === 'ask';
+  const hasAltPath = !!step.alternativeTargetId;
+  const isInfoVisible = isAsk || hasAltPath;
   
-  // Dynamic styles based on step type - Strenghtened background colors
+  // Dynamic styles based on step type
   const cardStyles = isAsk 
     ? "bg-orange-100/80 border-orange-900 text-orange-900" 
     : "bg-blue-100/80 border-blue-900 text-blue-900";
@@ -81,20 +83,58 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
         dragTarget === step.id ? "ring-4 ring-emerald-200 scale-[1.02]" : ""
       )}
       onClick={() => { setFocusedStepId(step.id); handleStepClick(step.id); }}
-      onFocus={() => saveCheckpoint()} // Save state when user starts focused interaction
+      onFocus={() => saveCheckpoint()}
     >
       <ConnectionHandle step={step} type="input" />
-      <ConnectionHandle step={step} type="output" />
-      <ConnectionHandle step={step} type="alt-out" />
+      
+      {/* Container for default output and switch button */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-20 flex items-center">
+        <div className="relative flex items-center">
+          <ConnectionHandle step={step} type="output" className="relative !top-0 !left-0 !translate-x-0 !translate-y-0" />
+          
+          {isAsk && (
+            <div className="absolute left-full">
+              <button 
+                  onClick={(e) => { 
+                    e.stopPropagation(); 
+                    updateStep(step.id, { areAnswersSwapped: !step.areAnswersSwapped }, true); 
+                  }}
+                  className={cn("w-8 h-8 text-blue-900", s("editor:action-button"))}
+                  title="Swap Yes/No"
+              >
+                  <ActionIcon icon={ArrowLeftRight} size={18} />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
 
-      {/* Step Index - Positioned at top-left corner intersection */}
+      {/* Alt-out handle and tangent info button */}
+      <div className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 z-20">
+         <div className="relative flex flex-col items-center">
+            <ConnectionHandle step={step} type="alt-out" className="relative !top-0 !right-0 !translate-y-0" />
+            
+            {isInfoVisible && (
+              <div className="absolute top-full">
+                <button 
+                    className={cn("w-8 h-8 text-blue-900", s("editor:action-button"))}
+                    title="Step Info"
+                >
+                    <ActionIcon icon={Info} size={18} />
+                </button>
+              </div>
+            )}
+         </div>
+      </div>
+
+      {/* Step Index */}
       <div className="absolute top-0 left-0 -translate-y-1/2 -translate-x-1/2 z-10">
         <div className="scale-90">
           <StatusBadge type="index" content={step.index} />
         </div>
       </div>
 
-      {/* Absolute positioned actions */}
+      {/* Absolute positioned actions (Delete) */}
       <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 z-10">
         <button 
             onClick={(e) => { e.stopPropagation(); deleteStep(step.id); }}
@@ -104,24 +144,6 @@ export const StepCard: React.FC<StepCardProps> = ({ step, index }) => {
             <ActionIcon icon={Trash2} size={18} />
         </button>
       </div>
-
-      {isAsk && (
-        <div className="absolute top-1/2 -right-4 translate-y-4 z-10">
-          <button 
-              onClick={(e) => { e.stopPropagation(); updateStep(step.id, { areAnswersSwapped: !step.areAnswersSwapped }, true); }}
-              className={cn(
-                  "w-8 h-8",
-                  s("editor:action-button"),
-                  step.areAnswersSwapped 
-                    ? "bg-amber-50 text-amber-600" 
-                    : "bg-white text-slate-400"
-              )}
-              title="Swap Yes/No"
-          >
-              <ActionIcon icon={ArrowLeftRight} size={18} />
-          </button>
-        </div>
-      )}
 
       <div 
         className={cn(
