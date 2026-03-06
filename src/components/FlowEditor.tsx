@@ -3,6 +3,7 @@ import { FlowEditorProvider, useFlowEditor } from './FlowEditor/FlowEditorContex
 import { EditorHeader } from './FlowEditor/organisms/EditorHeader';
 import { StepList } from './FlowEditor/organisms/StepList';
 import { cn } from '../lib/utils';
+import { ConnectionMenu } from './FlowEditor/molecules/ConnectionMenu'; // Import the new component
 
 interface FlowEditorProps {
   flowId: string;
@@ -29,6 +30,8 @@ const FlowEditorContent: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     )}>
       <EditorHeader onBack={onBack} />
       <StepList />
+      {/* Render the ConnectionMenu overlay */}
+      <ConnectionMenu />
     </div>
   );
 };
